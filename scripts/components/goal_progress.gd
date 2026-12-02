@@ -61,7 +61,7 @@ func set_progress(
         0.0,
         1.0
     )
-    print("progress:", progress)
+
     queue_redraw()
 
 
