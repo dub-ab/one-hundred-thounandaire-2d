@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://d0x8twpf75gbo"]
+
+[ext_resource type="Script" uid="uid://dvxvr4vwfibwi" path="res://scripts/components/goal_progress.gd" id="1_xa0nt"]
+
+[node name="GoalProgress" type="Control" unique_id=728729543]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_xa0nt")

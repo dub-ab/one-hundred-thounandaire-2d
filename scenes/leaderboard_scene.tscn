@@ -34,87 +34,93 @@ script = ExtResource("1_alhrk")
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=350367371]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2071075529]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1801009193]
 layout_mode = 2
+size_flags_horizontal = 4
 
-[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2142999310]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=2071075529]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2142999310]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "🏆 TOP 5 PERFORMERS 🏆"
 
-[node name="SubtitleLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1272939115]
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1272939115]
 layout_mode = 2
 text = "Fastest route to $100,000"
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=453050998]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=453050998]
 layout_mode = 2
 
-[node name="HeaderRow" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=868474383]
+[node name="HeaderRow" type="PanelContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=868474383]
 layout_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/HeaderRow" unique_id=1134521317]
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow" unique_id=1134521317]
 layout_mode = 2
 columns = 6
 
-[node name="RankHeader" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=821178409]
+[node name="RankHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=821178409]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "#"
 
-[node name="InitialsHeader" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=589704540]
+[node name="InitialsHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=589704540]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Initials"
 
-[node name="ScoreHeader" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=370482719]
+[node name="ScoreHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=370482719]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Score"
 
-[node name="PPSHeader" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=25229357]
+[node name="PPSHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=25229357]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "PPS"
 
-[node name="TimeHeader" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=666972900]
+[node name="TimeHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=666972900]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Time"
 
-[node name="DateHeader" type="Label" parent="MarginContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=73415412]
+[node name="DateHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=73415412]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Date"
 
-[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=634547217]
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=634547217]
 layout_mode = 2
 
-[node name="LeaderboardComponent1" parent="MarginContainer/VBoxContainer" unique_id=847040215 instance=ExtResource("1_indre")]
+[node name="LeaderboardComponent1" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=847040215 instance=ExtResource("1_indre")]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="LeaderboardComponent2" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2052221973 instance=ExtResource("1_indre")]
 layout_mode = 2
 
-[node name="LeaderboardComponent2" parent="MarginContainer/VBoxContainer" unique_id=2052221973 instance=ExtResource("1_indre")]
+[node name="LeaderboardComponent3" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=726441460 instance=ExtResource("1_indre")]
 layout_mode = 2
 
-[node name="LeaderboardComponent3" parent="MarginContainer/VBoxContainer" unique_id=726441460 instance=ExtResource("1_indre")]
+[node name="LeaderboardComponent4" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1060335047 instance=ExtResource("1_indre")]
 layout_mode = 2
 
-[node name="LeaderboardComponent4" parent="MarginContainer/VBoxContainer" unique_id=1060335047 instance=ExtResource("1_indre")]
+[node name="LeaderboardComponent5" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=261514966 instance=ExtResource("1_indre")]
 layout_mode = 2
 
-[node name="LeaderboardComponent5" parent="MarginContainer/VBoxContainer" unique_id=261514966 instance=ExtResource("1_indre")]
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=686270609]
 layout_mode = 2
 
-[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=686270609]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1252363668]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1252363668]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=625008039]
+[node name="BackButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=625008039]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 text = "Back"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

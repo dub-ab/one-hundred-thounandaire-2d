@@ -31,30 +31,32 @@ const InsufficientFeedback := preload(
 # NODE REFERENCES
 # ------------------------------------------------------------------
 
-@onready var score_label: Label = (
-    $ActionMarginContainer/VBoxContainer/HUDHBox/ScoreLabel
-)
+@onready var clock_value: Label = $ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/ClockVBox/ClockValue
 
-@onready var clock_label: Label = (
-    $ActionMarginContainer/VBoxContainer/HUDHBox/ClockLabel
-)
+@onready var score_value: Label = $ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/ScoreVBox/ScoreValue
+
+@onready var efficiency_value: Label = $ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/EfficiencyVBox/EfficiencyValue
+
+@onready var percent_value: Label = $ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox/PercentValue
+
+@onready var goal_progress: Control = $ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox/GoalProgress
 
 
 ## Array of 7 task rows in ROYGBIV order.
 @onready var task_rows := [
-    $ActionMarginContainer/VBoxContainer/TasksVBox/RedTaskRow,
-    $ActionMarginContainer/VBoxContainer/TasksVBox/OrangeTaskRow,
-    $ActionMarginContainer/VBoxContainer/TasksVBox/YellowTaskRow,
-    $ActionMarginContainer/VBoxContainer/TasksVBox/GreenTaskRow,
-    $ActionMarginContainer/VBoxContainer/TasksVBox/BlueTaskRow,
-    $ActionMarginContainer/VBoxContainer/TasksVBox/GrayTaskRow,
-    $ActionMarginContainer/VBoxContainer/TasksVBox/VioletTaskRow
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox/RedTaskRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox/OrangeTaskRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox/YellowTaskRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox/GreenTaskRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox/BlueTaskRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox/GrayTaskRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox/VioletTaskRow
 ]
 
 @onready var augment_rows := [
-    $ActionMarginContainer/VBoxContainer/AugmentVBox/TaskPurchaseRow,
-    $ActionMarginContainer/VBoxContainer/AugmentVBox/SpeedPurchaseRow,
-    $ActionMarginContainer/VBoxContainer/AugmentVBox/ManagerPurchaseRow
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox/TaskPurchaseRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox/SpeedPurchaseRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox/ManagerPurchaseRow
 ]
 
 
@@ -84,6 +86,18 @@ func _ready() -> void:
         GameManager.money
     )
 
+    # Initialize HUD.
+    clock_value.text = "00:00.000"
+
+    score_value.text = (
+        "$" +
+        GameManager.format_money(
+            GameManager.money
+        )
+    )
+
+    efficiency_value.text = "0.00 PPS"
+
     # Subscribe to task-start events.
     for row in task_rows:
         row.task_started.connect(
@@ -97,7 +111,9 @@ func _ready() -> void:
 ##
 # Updates HUD information every frame.
 ##
-func _process(delta: float) -> void:
+func _process(
+    delta: float
+) -> void:
     if GameManager.is_game_over:
         return
 
@@ -106,11 +122,48 @@ func _process(delta: float) -> void:
 
     GameManager.update_clock(delta)
 
-    clock_label.text = (
-        "Time: " +
+    # --------------------------------------------------------------
+    # Time
+    # --------------------------------------------------------------
+
+    clock_value.text = (
         GameManager.format_time(
             GameManager.elapsed_time
         )
+    )
+
+    # --------------------------------------------------------------
+    # Efficiency (Points Per Second)
+    # --------------------------------------------------------------
+
+    var pps: float = 0.0
+
+    if GameManager.elapsed_time > 0.0:
+        pps = (
+            GameManager.money /
+            GameManager.elapsed_time
+        )
+
+    efficiency_value.text = (
+        "%.2f PPS" % pps
+    )
+
+    # --------------------------------------------------------------
+    # Goal Progress
+    # --------------------------------------------------------------
+
+    var goal_progress_pct: float = (
+        GameManager.money /
+        GameManager.GOAL_MONEY
+    ) * 100.0
+
+    percent_value.text = (
+        "%.2f%%" % goal_progress_pct
+    )
+
+    goal_progress.set_progress(
+        GameManager.money /
+        GameManager.GOAL_MONEY
     )
 
     GameManager.check_end_game_condition()
@@ -198,8 +251,8 @@ func initialize_augment_rows() -> void:
 func update_score_display(
     amount: float
 ) -> void:
-    score_label.text = (
-        "Score: $" +
+    score_value.text = (
+        "$" +
         GameManager.format_money(
             amount
         )

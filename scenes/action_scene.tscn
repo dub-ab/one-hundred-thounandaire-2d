@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://btdxs61nkq670" path="res://scripts/components/augment_v_box.gd" id="3_6crn8"]
 [ext_resource type="PackedScene" uid="uid://bnmfxw6plhjud" path="res://scenes/components/speed_purchase_row.tscn" id="3_83nm4"]
 [ext_resource type="PackedScene" uid="uid://nheclfq48xye" path="res://scenes/components/manager_purchase_row.tscn" id="4_qgfmg"]
+[ext_resource type="PackedScene" uid="uid://d0x8twpf75gbo" path="res://scenes/components/goal_progress.tscn" id="7_pk5i1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24pys"]
 bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
@@ -19,9 +20,25 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h45xw"]
+bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
 [node name="ActionScene" type="PanelContainer" unique_id=1347565267]
-offset_right = 1280.0
-offset_bottom = 543.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -646.5
+offset_top = -286.5
+offset_right = 646.5
+offset_bottom = 286.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_24pys")
 script = ExtResource("1_qgfmg")
 
@@ -34,6 +51,106 @@ theme_override_constants/margin_bottom = 8
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ActionMarginContainer" unique_id=1434795746]
 layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PanelContainer" type="PanelContainer" parent="ActionMarginContainer/HBoxContainer" unique_id=1360141678]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_h45xw")
+
+[node name="MarginContainer" type="MarginContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer" unique_id=258556366]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HUDVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1072456219]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="ClockVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=711241349]
+layout_mode = 2
+
+[node name="ClockLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/ClockVBox" unique_id=284906762]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_font_sizes/font_size = 20
+text = "TIME"
+horizontal_alignment = 1
+
+[node name="ClockValue" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/ClockVBox" unique_id=57196288]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 22
+text = "00:00.000"
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=1347847417]
+layout_mode = 2
+
+[node name="ScoreVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=1819708385]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/ScoreVBox" unique_id=1010789802]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_colors/font_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_font_sizes/font_size = 20
+text = "SCORE	"
+horizontal_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/ScoreVBox" unique_id=535505039]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 22
+text = "$100_000"
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=1200689391]
+layout_mode = 2
+
+[node name="EfficiencyVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=114605303]
+layout_mode = 2
+
+[node name="EfficiencyLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/EfficiencyVBox" unique_id=1387585209]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_font_sizes/font_size = 20
+text = "EFFICIENCY"
+horizontal_alignment = 1
+
+[node name="EfficiencyValue" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/EfficiencyVBox" unique_id=640965466]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "123.00 PPS"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=206001303]
+layout_mode = 2
+
+[node name="GoalVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=1185688128]
+layout_mode = 2
+
+[node name="GoalLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox" unique_id=1575729871]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+theme_override_font_sizes/font_size = 20
+text = "GOAL"
+horizontal_alignment = 1
+
+[node name="PercentValue" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox" unique_id=1534170811]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 22
+text = "72%"
+horizontal_alignment = 1
+
+[node name="GoalProgress" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox" unique_id=728729543 instance=ExtResource("7_pk5i1")]
+layout_mode = 2
+size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer" unique_id=2123715197]
 layout_mode = 2
@@ -78,26 +195,3 @@ layout_mode = 2
 
 [node name="ManagerPurchaseRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox" unique_id=1768312855 instance=ExtResource("4_qgfmg")]
 layout_mode = 2
-
-[node name="HUDVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer" unique_id=1072456219]
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_constants/separation = 45
-
-[node name="PercentLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/HUDVBox" unique_id=1534170811]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "◔ 72%"
-horizontal_alignment = 1
-
-[node name="ScoreLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/HUDVBox" unique_id=1010789802]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "$100,000"
-horizontal_alignment = 1
-
-[node name="ClockLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/HUDVBox" unique_id=57196288]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "00:00.000"
-horizontal_alignment = 1
