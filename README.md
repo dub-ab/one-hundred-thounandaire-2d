@@ -81,11 +81,7 @@ Once purchased, a manager removes the need to manually activate that task, allow
 
 - Left Click → Start tasks
 - Left Click → Purchase upgrades
-- Mouse Wheel → Quickly scroll through larger purchase quantities
 
-### Helpful Tip
-
-Using the mouse wheel can dramatically speed up high-level purchasing and is often required for the fastest runs.
 
 ---
 
