@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://sgd5kh06741e"]
+
+[ext_resource type="Script" path="res://globals/tooltip_manager.gd" id="1_isldr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekr0i"]
+bg_color = Color(0.13335153, 0.13335153, 0.13335153, 0.87000006)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.33333334, 0.33333334, 0.33333334, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TooltipManager" type="CanvasLayer" unique_id=1401182469]
+script = ExtResource("1_isldr")
+
+[node name="ToolTipPanel" type="PanelContainer" parent="." unique_id=1476032759]
+custom_minimum_size = Vector2(50, 0)
+propagate_maximum_size = false
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ekr0i")
+
+[node name="MarginContainer" type="MarginContainer" parent="ToolTipPanel" unique_id=1230045691]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ToolTipPanel/MarginContainer" unique_id=1966282901]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="ToolTipPanel/MarginContainer/VBoxContainer" unique_id=1876532700]
+layout_mode = 2
+text = "Title"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="ToolTipPanel/MarginContainer/VBoxContainer" unique_id=756053203]
+layout_mode = 2
+
+[node name="PrimaryLabel" type="Label" parent="ToolTipPanel/MarginContainer/VBoxContainer" unique_id=794342023]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Primary"
+
+[node name="SecondaryLabel" type="Label" parent="ToolTipPanel/MarginContainer/VBoxContainer" unique_id=88200462]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Secondary"

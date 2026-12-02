@@ -20,18 +20,8 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="ActionScene" type="PanelContainer" unique_id=1347565267]
-custom_minimum_size = Vector2(1000, 530)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -536.5
-offset_top = -310.0
-offset_right = 536.5
-offset_bottom = 290.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 1280.0
+offset_bottom = 543.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_24pys")
 script = ExtResource("1_qgfmg")
 
@@ -42,70 +32,72 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ActionMarginContainer" unique_id=2123715197]
+[node name="HBoxContainer" type="HBoxContainer" parent="ActionMarginContainer" unique_id=1434795746]
 layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer" unique_id=2123715197]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="HUDHBox" type="HBoxContainer" parent="ActionMarginContainer/VBoxContainer" unique_id=802962148]
+[node name="TasksVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/VBoxContainer" unique_id=789185200]
 layout_mode = 2
 
-[node name="LeftSpace" type="Control" parent="ActionMarginContainer/VBoxContainer/HUDHBox" unique_id=949036141]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ScoreLabel" type="Label" parent="ActionMarginContainer/VBoxContainer/HUDHBox" unique_id=1010789802]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Score: $100,000"
-
-[node name="CenterSpace" type="Control" parent="ActionMarginContainer/VBoxContainer/HUDHBox" unique_id=178907144]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ClockLabel" type="Label" parent="ActionMarginContainer/VBoxContainer/HUDHBox" unique_id=57196288]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "00:00.000"
-
-[node name="RightSpace" type="Control" parent="ActionMarginContainer/VBoxContainer/HUDHBox" unique_id=2053310780]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="TasksVBox" type="VBoxContainer" parent="ActionMarginContainer/VBoxContainer" unique_id=789185200]
+[node name="RedTaskRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox" unique_id=213181592 instance=ExtResource("1_wj2x5")]
 layout_mode = 2
 
-[node name="RedTaskRow" parent="ActionMarginContainer/VBoxContainer/TasksVBox" unique_id=213181592 instance=ExtResource("1_wj2x5")]
+[node name="OrangeTaskRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox" unique_id=674211281 instance=ExtResource("1_wj2x5")]
 layout_mode = 2
 
-[node name="OrangeTaskRow" parent="ActionMarginContainer/VBoxContainer/TasksVBox" unique_id=674211281 instance=ExtResource("1_wj2x5")]
+[node name="YellowTaskRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox" unique_id=889715590 instance=ExtResource("1_wj2x5")]
 layout_mode = 2
 
-[node name="YellowTaskRow" parent="ActionMarginContainer/VBoxContainer/TasksVBox" unique_id=889715590 instance=ExtResource("1_wj2x5")]
+[node name="GreenTaskRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox" unique_id=1305589242 instance=ExtResource("1_wj2x5")]
 layout_mode = 2
 
-[node name="GreenTaskRow" parent="ActionMarginContainer/VBoxContainer/TasksVBox" unique_id=1305589242 instance=ExtResource("1_wj2x5")]
+[node name="BlueTaskRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox" unique_id=121189466 instance=ExtResource("1_wj2x5")]
 layout_mode = 2
 
-[node name="BlueTaskRow" parent="ActionMarginContainer/VBoxContainer/TasksVBox" unique_id=121189466 instance=ExtResource("1_wj2x5")]
+[node name="GrayTaskRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox" unique_id=27812782 instance=ExtResource("1_wj2x5")]
 layout_mode = 2
 
-[node name="GrayTaskRow" parent="ActionMarginContainer/VBoxContainer/TasksVBox" unique_id=27812782 instance=ExtResource("1_wj2x5")]
+[node name="VioletTaskRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/TasksVBox" unique_id=77200830 instance=ExtResource("1_wj2x5")]
 layout_mode = 2
 
-[node name="VioletTaskRow" parent="ActionMarginContainer/VBoxContainer/TasksVBox" unique_id=77200830 instance=ExtResource("1_wj2x5")]
-layout_mode = 2
-
-[node name="AugmentVBox" type="VBoxContainer" parent="ActionMarginContainer/VBoxContainer" unique_id=125112340]
+[node name="AugmentVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/VBoxContainer" unique_id=125112340]
 layout_mode = 2
 theme_override_constants/separation = 2
 alignment = 1
 script = ExtResource("3_6crn8")
 
-[node name="TaskPurchaseRow" parent="ActionMarginContainer/VBoxContainer/AugmentVBox" unique_id=282968524 instance=ExtResource("2_b7eie")]
+[node name="TaskPurchaseRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox" unique_id=282968524 instance=ExtResource("2_b7eie")]
 layout_mode = 2
 
-[node name="SpeedPurchaseRow" parent="ActionMarginContainer/VBoxContainer/AugmentVBox" unique_id=53753941 instance=ExtResource("3_83nm4")]
+[node name="SpeedPurchaseRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox" unique_id=53753941 instance=ExtResource("3_83nm4")]
 layout_mode = 2
 
-[node name="ManagerPurchaseRow" parent="ActionMarginContainer/VBoxContainer/AugmentVBox" unique_id=1768312855 instance=ExtResource("4_qgfmg")]
+[node name="ManagerPurchaseRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox" unique_id=1768312855 instance=ExtResource("4_qgfmg")]
 layout_mode = 2
+
+[node name="HUDVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer" unique_id=1072456219]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="PercentLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/HUDVBox" unique_id=1534170811]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "◔ 72%"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/HUDVBox" unique_id=1010789802]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "$100,000"
+horizontal_alignment = 1
+
+[node name="ClockLabel" type="Label" parent="ActionMarginContainer/HBoxContainer/HUDVBox" unique_id=57196288]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "00:00.000"
+horizontal_alignment = 1
