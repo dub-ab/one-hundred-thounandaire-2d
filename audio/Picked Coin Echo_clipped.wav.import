@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b6kkq4m2mf6sc"
+path="res://.godot/imported/Picked Coin Echo_clipped.wav-e7b28b35c5188f12a88688d02ccbc6a2.sample"
+
+[deps]
+
+source_file="res://audio/Picked Coin Echo_clipped.wav"
+dest_files=["res://.godot/imported/Picked Coin Echo_clipped.wav-e7b28b35c5188f12a88688d02ccbc6a2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

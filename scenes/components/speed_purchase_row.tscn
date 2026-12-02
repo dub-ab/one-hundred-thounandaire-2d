@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bnmfxw6plhjud"]
+
+[ext_resource type="Script" uid="uid://bsfo1hyseffuv" path="res://scripts/components/speed_purchase_row.gd" id="1_bufa1"]
+
+[node name="SpeedPurchaseRow" type="VBoxContainer" unique_id=53753941]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 67.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+script = ExtResource("1_bufa1")
+
+[node name="SpeedPurchaseLabel" type="Label" parent="." unique_id=1786442119]
+layout_mode = 2
+text = "Buy 10% More Speed"
+
+[node name="SpeedPurchaseHBox" type="HBoxContainer" parent="." unique_id=1797334430]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Control" type="Control" parent="SpeedPurchaseHBox" unique_id=1877042226]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RedButton" type="Button" parent="SpeedPurchaseHBox" unique_id=286675558]
+custom_minimum_size = Vector2(125, 40)
+layout_mode = 2
+text = "123"
+
+[node name="Control2" type="Control" parent="SpeedPurchaseHBox" unique_id=792445058]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OrangeButton" type="Button" parent="SpeedPurchaseHBox" unique_id=1336837633]
+custom_minimum_size = Vector2(125, 40)
+layout_mode = 2
+text = "123"
+
+[node name="Control3" type="Control" parent="SpeedPurchaseHBox" unique_id=366716059]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="YellowButton" type="Button" parent="SpeedPurchaseHBox" unique_id=554229673]
+custom_minimum_size = Vector2(125, 40)
+layout_mode = 2
+text = "123"
+
+[node name="Control4" type="Control" parent="SpeedPurchaseHBox" unique_id=38140182]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GreenButton" type="Button" parent="SpeedPurchaseHBox" unique_id=1859020687]
+custom_minimum_size = Vector2(125, 40)
+layout_mode = 2
+text = "123"
+
+[node name="Control5" type="Control" parent="SpeedPurchaseHBox" unique_id=801566139]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BlueButton" type="Button" parent="SpeedPurchaseHBox" unique_id=1715961591]
+custom_minimum_size = Vector2(125, 40)
+layout_mode = 2
+text = "123"
+
+[node name="Control6" type="Control" parent="SpeedPurchaseHBox" unique_id=681164665]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GrayButton" type="Button" parent="SpeedPurchaseHBox" unique_id=1532890676]
+custom_minimum_size = Vector2(125, 40)
+layout_mode = 2
+text = "123"
+
+[node name="Control7" type="Control" parent="SpeedPurchaseHBox" unique_id=2049158563]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VioletButton" type="Button" parent="SpeedPurchaseHBox" unique_id=755593504]
+custom_minimum_size = Vector2(125, 40)
+layout_mode = 2
+text = "123"
+
+[node name="Control8" type="Control" parent="SpeedPurchaseHBox" unique_id=365821938]
+layout_mode = 2
+size_flags_horizontal = 3

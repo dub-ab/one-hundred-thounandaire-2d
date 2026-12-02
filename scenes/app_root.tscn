@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://di8eavhmj7b73"]
+
+[ext_resource type="Script" uid="uid://dd46g3ag211dm" path="res://scripts/app_root.gd" id="1_kc6pp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvmhc"]
+bg_color = Color(0.18, 0.18, 0.22, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="AppRoot" type="Control" unique_id=477768899]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kc6pp")
+
+[node name="MainVBox" type="VBoxContainer" parent="." unique_id=1004123171]
+custom_minimum_size = Vector2(0, 720)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="PanelContainer" parent="MainVBox" unique_id=576990077]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+
+[node name="HeaderHBox" type="HBoxContainer" parent="MainVBox/Header" unique_id=1072003590]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LeftSpacer" type="Control" parent="MainVBox/Header/HeaderHBox" unique_id=152426922]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TitleLabel" type="Label" parent="MainVBox/Header/HeaderHBox" unique_id=325465946]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "One Hundred Thousandaire"
+
+[node name="RightSpacer" type="Control" parent="MainVBox/Header/HeaderHBox" unique_id=2065711165]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SettingsButton" type="Button" parent="MainVBox/Header/HeaderHBox" unique_id=1952885156]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "⚙"
+
+[node name="SceneHost" type="PanelContainer" parent="MainVBox" unique_id=1560503325]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CurrentSceneContainer" type="Control" parent="MainVBox/SceneHost" unique_id=915179630]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PlaceholderLabel" type="Label" parent="MainVBox/SceneHost/CurrentSceneContainer" unique_id=253415248]
+layout_mode = 0
+offset_left = 573.0
+offset_top = 314.0
+offset_right = 706.0
+offset_bottom = 337.0
+text = "No Scene Loaded"
+
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=703407730]
+visible = false
+custom_minimum_size = Vector2(1000, 600)
+layout_mode = 0
+offset_top = 120.0
+offset_right = 1280.0
+offset_bottom = 720.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uvmhc")
+
+[node name="XButton" type="Button" parent="SettingsPanel" unique_id=1893397465]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+text = "X"
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsPanel" unique_id=116330103]
+custom_minimum_size = Vector2(500, 255)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsPanel/MarginContainer" unique_id=1001454530]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=1525861813]
+layout_mode = 2
+
+[node name="LeftSpacer" type="Control" parent="SettingsPanel/MarginContainer/SettingsVBox/HBoxContainer" unique_id=1009963627]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SettingsTitleLabel" type="Label" parent="SettingsPanel/MarginContainer/SettingsVBox/HBoxContainer" unique_id=1229121139]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="RightSpacer" type="Control" parent="SettingsPanel/MarginContainer/SettingsVBox/HBoxContainer" unique_id=2042525543]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MusicCheckBox" type="CheckBox" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=682344853]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "Music
+"
+
+[node name="MusicVolume" type="HSlider" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=1751009727]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+value = 10.0
+
+[node name="SfxCheckBox" type="CheckBox" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=131205006]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+button_pressed = true
+text = "Sound Effects"
+
+[node name="SfxVolume" type="HSlider" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=1659309231]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+value = 10.0
+
+[node name="Control" type="Control" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=958022041]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=2007862071]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Close"
+
+[connection signal="pressed" from="MainVBox/Header/HeaderHBox/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="SettingsPanel/XButton" to="." method="_on_x_button_pressed"]
+[connection signal="pressed" from="SettingsPanel/MarginContainer/SettingsVBox/MusicCheckBox" to="." method="_on_music_check_box_pressed"]
+[connection signal="value_changed" from="SettingsPanel/MarginContainer/SettingsVBox/MusicVolume" to="." method="_on_music_volume_value_changed"]
+[connection signal="pressed" from="SettingsPanel/MarginContainer/SettingsVBox/SfxCheckBox" to="." method="_on_sfx_check_box_pressed"]
+[connection signal="value_changed" from="SettingsPanel/MarginContainer/SettingsVBox/SfxVolume" to="." method="_on_sfx_volume_value_changed"]
+[connection signal="pressed" from="SettingsPanel/MarginContainer/SettingsVBox/CloseButton" to="." method="_on_close_button_pressed"]

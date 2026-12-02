@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://kxdjgqytgdar"]
+
+[ext_resource type="Script" uid="uid://10dyv2dupa0v" path="res://scripts/components/task_row.gd" id="1_nup4b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kc6pp"]
+bg_color = Color(0.46135613, 0.46135613, 0.50638646, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.58383155, 0, 1.8247963, 1)
+
+[node name="TaskRow" type="HBoxContainer" unique_id=213181592]
+offset_right = 1000.0
+offset_bottom = 40.0
+script = ExtResource("1_nup4b")
+
+[node name="StartButton" type="Button" parent="." unique_id=2091656623]
+custom_minimum_size = Vector2(65, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "123"
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1257699208]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBoxFlat_kc6pp")
+max_value = 1.0
+show_percentage = false
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

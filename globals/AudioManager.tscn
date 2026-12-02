@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b7fih5w2p5pek"]
+
+[ext_resource type="Script" uid="uid://bv6g3fsxwouff" path="res://globals/audio_manager.gd" id="1_hux41"]
+
+[node name="AudioManager" type="Node" unique_id=1972825531]
+script = ExtResource("1_hux41")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1960262905]
+
+[node name="TaskPlayer" type="AudioStreamPlayer" parent="." unique_id=1721423969]
+
+[node name="BuyPlayer" type="AudioStreamPlayer" parent="." unique_id=1678346698]
+
+[node name="NegativePlayer" type="AudioStreamPlayer" parent="." unique_id=800937165]
+
+[node name="CompletePlayer" type="AudioStreamPlayer" parent="." unique_id=578868376]

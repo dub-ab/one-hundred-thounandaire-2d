@@ -1,0 +1,364 @@
+[gd_scene format=3 uid="uid://csmqldlrabup2"]
+
+[ext_resource type="Script" uid="uid://ck8u3q837lneg" path="res://scripts/game_over_scene.gd" id="1_64dwf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64dwf"]
+bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3019608, 0.3019608, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="GameOverScene" type="PanelContainer" unique_id=807007669]
+custom_minimum_size = Vector2(1000, 530)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -533.5
+offset_top = -300.0
+offset_right = 533.5
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_64dwf")
+script = ExtResource("1_64dwf")
+
+[node name="GameOverMarginContainer" type="MarginContainer" parent="." unique_id=1381412507]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer" unique_id=1080955570]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer" unique_id=1868216198]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="GridContainer2" type="GridContainer" parent="GameOverMarginContainer/VBoxContainer" unique_id=506355611]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 3
+
+[node name="TimeHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=2124112835]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=1583663506]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Time"
+horizontal_alignment = 1
+
+[node name="TimeValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=1341602324]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+text = "00:00.000"
+
+[node name="Control" type="Control" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1948647603]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="ScoreHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=277050949]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=430074225]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Score"
+horizontal_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=1542457915]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+text = "100,000"
+
+[node name="SpentHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=2080446155]
+layout_mode = 2
+
+[node name="SpentLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=204241148]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+text = "Spent"
+horizontal_alignment = 1
+
+[node name="SpentValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=1997310238]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+text = "12,345"
+
+[node name="Control2" type="Control" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=692422266]
+layout_mode = 2
+
+[node name="EfficiencyHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=342105881]
+layout_mode = 2
+
+[node name="EfficiencyLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=501092609]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+text = "Efficiency"
+
+[node name="EfficiencyValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=1134055901]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+text = "100.00 points/sec"
+
+[node name="SpaceControl" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1124514115]
+custom_minimum_size = Vector2(0, 25)
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="GameOverMarginContainer/VBoxContainer" unique_id=626875163]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 12
+columns = 8
+
+[node name="GridCorner" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1672465909]
+layout_mode = 2
+
+[node name="Red" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1676649684]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Red"
+horizontal_alignment = 1
+
+[node name="Orange" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1504935656]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Orange"
+horizontal_alignment = 1
+
+[node name="Yellow" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=44867613]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Yellow"
+horizontal_alignment = 1
+
+[node name="Green" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=707235612]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Green"
+horizontal_alignment = 1
+
+[node name="Blue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1349247600]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Blue"
+horizontal_alignment = 1
+
+[node name="Gray" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=800787604]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Gray"
+horizontal_alignment = 1
+
+[node name="Violet" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1791103523]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "Violet"
+horizontal_alignment = 1
+
+[node name="TasksStarted" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1164055175]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Task Started"
+
+[node name="TaskRed" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=952286608]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="TaskOrange" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=2131141109]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="TaskYellow" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1332546566]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="TaskGreen" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1432811692]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="TaskBlue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=988291980]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="TaskGray" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=832561701]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="TaskViolet" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=807466053]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="TaskUpgrades" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1359863236]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Task Upgrades"
+
+[node name="UpgradeRed" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1638689510]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="UpgradeOrange" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1930312093]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="UpgradeYellow" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=856677699]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="UpgradeGreen" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1662196684]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="UpgradeBlue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=643807598]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="UpgradeGray" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1211593506]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="UpgradeViolet" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=808060699]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="SpeedUpgrades" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=688515536]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Speed Upgrades"
+
+[node name="SpeedRed" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=922710117]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="SpeedOrange" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=2108742818]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="SpeedYellow" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=631215680]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="SpeedGreen" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1352067119]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="SpeedBlue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1516693043]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="SpeedGray" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=972754440]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="SpeedViolet" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1525790593]
+layout_mode = 2
+text = "123"
+horizontal_alignment = 1
+
+[node name="ManagersOwned" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=597530606]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+text = "Managers"
+
+[node name="ManagerRed" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=859193834]
+layout_mode = 2
+text = "✔"
+horizontal_alignment = 1
+
+[node name="ManagerOrange" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1004605159]
+layout_mode = 2
+text = "✔"
+horizontal_alignment = 1
+
+[node name="ManagerYellow" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1430660272]
+layout_mode = 2
+text = "✔"
+horizontal_alignment = 1
+
+[node name="ManagerGreen" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=870983566]
+layout_mode = 2
+text = "✔"
+horizontal_alignment = 1
+
+[node name="ManagerBlue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1581821140]
+layout_mode = 2
+text = "✔"
+horizontal_alignment = 1
+
+[node name="ManagerGray" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=516010964]
+layout_mode = 2
+text = "✔"
+horizontal_alignment = 1
+
+[node name="ManagerViolet" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=437894076]
+layout_mode = 2
+text = "✔"
+horizontal_alignment = 1
+
+[node name="SpaceControl2" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1028874189]
+custom_minimum_size = Vector2(0, 155)
+layout_mode = 2
+
+[node name="ButtonRowContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer" unique_id=1572613371]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+
+[node name="ContinueButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1802991918]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Continue
+"
+
+[node name="GraphButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1111200749]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graph"
+
+[node name="ExitButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=2119695739]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Exit
+"
+
+[connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/GraphButton" to="." method="_on_graph_button_pressed"]
+[connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/ExitButton" to="." method="_on_exit_button_pressed"]

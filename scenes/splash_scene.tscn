@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bv7vqgh74x6ep"]
+
+[ext_resource type="Script" uid="uid://yfyt6ruediqs" path="res://scripts/splash_scene.gd" id="1_bha0d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_splash_bg"]
+bg_color = Color(0.18, 0.18, 0.22, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.3, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="SplashScene" type="PanelContainer" unique_id=353524318]
+custom_minimum_size = Vector2(1000, 550)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_splash_bg")
+script = ExtResource("1_bha0d")
+
+[node name="SplashSceneMargin" type="MarginContainer" parent="." unique_id=208075478]
+layout_mode = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SplashSceneMargin" unique_id=229689947]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Instructions" type="RichTextLabel" parent="SplashSceneMargin/VBoxContainer" unique_id=121660449]
+custom_minimum_size = Vector2(400, 350)
+layout_mode = 2
+bbcode_enabled = true
+text = "[center][font_size=28][b][color=#ffdd44]Can you race to $100,000.00?[/color][/b][/font_size]
+
+[font_size=18][color=#ff7755]Master the spectrum from Violet to Red![/color][/font_size]
+
+[font_size=16]
+• [b][color=#ff4444]Click[/color][/b] task icons to grind cash & spark production.
+• [b][color=#ffaa22]Upgrade[/color][/b] payouts & speeds to shatter records.
+• [b][color=#44ff44]Automate[/color][/b] your empire with tireless Managers.
+[/font_size]
+
+[font_size=14][color=#9988ff][i]Your financial journey starts now. 
+
+Click Play Now to begin![/i][/color][/font_size][/center]"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SplashSceneMargin/VBoxContainer" unique_id=111806090]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="LeftSpacer" type="Control" parent="SplashSceneMargin/VBoxContainer/HBoxContainer" unique_id=987654321]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayButton" type="Button" parent="SplashSceneMargin/VBoxContainer/HBoxContainer" unique_id=679128797]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Play Now"
+
+[node name="LeaderboardButton" type="Button" parent="SplashSceneMargin/VBoxContainer/HBoxContainer" unique_id=1349436855]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Leaderboard"
+
+[node name="RightSpacer" type="Control" parent="SplashSceneMargin/VBoxContainer/HBoxContainer" unique_id=123456789]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="SplashSceneMargin/VBoxContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="SplashSceneMargin/VBoxContainer/HBoxContainer/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]

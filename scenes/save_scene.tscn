@@ -1,0 +1,154 @@
+[gd_scene format=3 uid="uid://cqq4pt6mucnex"]
+
+[ext_resource type="Script" uid="uid://bo0jtplow36g4" path="res://scripts/save_scene.gd" id="1_7ohdu"]
+[ext_resource type="PackedScene" uid="uid://uy6w368co1mq" path="res://scenes/components/character_selector.tscn" id="2_xwv45"]
+
+[node name="SaveScene" type="PanelContainer" unique_id=699860766]
+custom_minimum_size = Vector2(1000, 550)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -275.0
+offset_right = 500.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7ohdu")
+
+[node name="SaveSceneMargin" type="MarginContainer" parent="." unique_id=259952999]
+layout_mode = 2
+theme_override_constants/margin_left = 60
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 60
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SaveSceneMargin" unique_id=1739149509]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="SaveTitle" type="Label" parent="SaveSceneMargin/VBoxContainer" unique_id=1642904371]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8666667, 0.26666668, 1)
+theme_override_font_sizes/font_size = 28
+text = "WINNER"
+horizontal_alignment = 1
+
+[node name="GridContainer2" type="GridContainer" parent="SaveSceneMargin/VBoxContainer" unique_id=1175322535]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+columns = 3
+
+[node name="TimeHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=202045554]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=554530872]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Time"
+horizontal_alignment = 1
+
+[node name="TimeValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=44051396]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "00:00.000"
+
+[node name="Control" type="Control" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=881473613]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+
+[node name="ScoreHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=1787983567]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=1973136772]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Score"
+horizontal_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=945384048]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "100,000"
+
+[node name="SpentHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=1947414488]
+layout_mode = 2
+
+[node name="SpentLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=1957441562]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+text = "Spent"
+horizontal_alignment = 1
+
+[node name="SpentValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=648202273]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "?????"
+
+[node name="Control2" type="Control" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=595330586]
+layout_mode = 2
+
+[node name="EfficiencyHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=1651071580]
+layout_mode = 2
+
+[node name="EfficiencyLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=1988529398]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+text = "Efficiency"
+
+[node name="EfficiencyValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=1001363095]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "100.00 points/sec"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SaveSceneMargin/VBoxContainer" unique_id=576504853]
+layout_mode = 2
+
+[node name="InitialsLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/VBoxContainer" unique_id=1703391360]
+layout_mode = 2
+text = "Enter Initials"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/VBoxContainer" unique_id=357226670]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="FirstCharacterSelector" parent="SaveSceneMargin/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=865050008 instance=ExtResource("2_xwv45")]
+layout_mode = 2
+
+[node name="MiddleCharacterSelector" parent="SaveSceneMargin/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=578508619 instance=ExtResource("2_xwv45")]
+layout_mode = 2
+
+[node name="LastCharacterSelector" parent="SaveSceneMargin/VBoxContainer/VBoxContainer/HBoxContainer" unique_id=2010447103 instance=ExtResource("2_xwv45")]
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer" unique_id=1927015929]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 20
+
+[node name="LeftSpacer" type="Control" parent="SaveSceneMargin/VBoxContainer/HBoxContainer2" unique_id=787772851]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SaveButton" type="Button" parent="SaveSceneMargin/VBoxContainer/HBoxContainer2" unique_id=1228307906]
+custom_minimum_size = Vector2(160, 45)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Save"
+
+[node name="RightSpacer" type="Control" parent="SaveSceneMargin/VBoxContainer/HBoxContainer2" unique_id=1617863246]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="SaveSceneMargin/VBoxContainer/HBoxContainer2/SaveButton" to="." method="_on_save_button_pressed"]
