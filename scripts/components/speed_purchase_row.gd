@@ -39,13 +39,13 @@ var insufficient: InsufficientFeedback = (
 )
 
 @onready var button_array: Array[Button] = [
-    $SpeedPurchaseHBox/RedButton,
-    $SpeedPurchaseHBox/OrangeButton,
-    $SpeedPurchaseHBox/YellowButton,
-    $SpeedPurchaseHBox/GreenButton,
-    $SpeedPurchaseHBox/BlueButton,
-    $SpeedPurchaseHBox/GrayButton,
-    $SpeedPurchaseHBox/VioletButton,
+    $PanelContainer/MarginContainer/SpeedPurchaseHBox/RedButton,
+    $PanelContainer/MarginContainer/SpeedPurchaseHBox/OrangeButton,
+    $PanelContainer/MarginContainer/SpeedPurchaseHBox/YellowButton,
+    $PanelContainer/MarginContainer/SpeedPurchaseHBox/GreenButton,
+    $PanelContainer/MarginContainer/SpeedPurchaseHBox/BlueButton,
+    $PanelContainer/MarginContainer/SpeedPurchaseHBox/GrayButton,
+    $PanelContainer/MarginContainer/SpeedPurchaseHBox/VioletButton,
 ]
 
 ##

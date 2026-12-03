@@ -50,13 +50,13 @@ var insufficient: InsufficientFeedback = (
 
 
 @onready var button_array: Array[Button] = [
-    $TaskPurchaseHBox/RedButton,
-    $TaskPurchaseHBox/OrangeButton,
-    $TaskPurchaseHBox/YellowButton,
-    $TaskPurchaseHBox/GreenButton,
-    $TaskPurchaseHBox/BlueButton,
-    $TaskPurchaseHBox/GrayButton,
-    $TaskPurchaseHBox/VioletButton,
+    $PanelContainer/MarginContainer/TaskPurchaseHBox/RedButton,
+    $PanelContainer/MarginContainer/TaskPurchaseHBox/OrangeButton,
+    $PanelContainer/MarginContainer/TaskPurchaseHBox/YellowButton,
+    $PanelContainer/MarginContainer/TaskPurchaseHBox/GreenButton,
+    $PanelContainer/MarginContainer/TaskPurchaseHBox/BlueButton,
+    $PanelContainer/MarginContainer/TaskPurchaseHBox/GrayButton,
+    $PanelContainer/MarginContainer/TaskPurchaseHBox/VioletButton,
 ]
 
 

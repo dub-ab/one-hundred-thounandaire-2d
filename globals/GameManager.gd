@@ -692,18 +692,18 @@ func get_run_summary() -> Dictionary:
 # Y Axis:
 #   Player Score
 ##
-func get_tauplot_score_series() -> Dictionary:
-    var x := PackedFloat64Array()
-    var y := PackedFloat64Array()
+# func get_tauplot_score_series() -> Dictionary:
+#     var x := PackedFloat64Array()
+#     var y := PackedFloat64Array()
 
-    for point in score_history:
-        x.append(point["time"])
-        y.append(point["score"])
+#     for point in score_history:
+#         x.append(point["time"])
+#         y.append(point["score"])
 
-    return {
-        "x": x,
-        "y": y
-    }
+#     return {
+#         "x": x,
+#         "y": y
+#     }
 
 
 # ============================================================================

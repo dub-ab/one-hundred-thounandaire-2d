@@ -45,19 +45,25 @@ theme_override_constants/separation = 30
 custom_minimum_size = Vector2(400, 350)
 layout_mode = 2
 bbcode_enabled = true
-text = "[center][font_size=28][b][color=#ffdd44]Can you race to $100,000.00?[/color][/b][/font_size]
+text = "[center][font_size=28][b][color=#ffdd44]Reach $100,000 as quickly as possible[/color][/b][/font_size]
 
-[font_size=18][color=#ff7755]Master the spectrum from Violet to Red![/color][/font_size]
+[font_size=18][color=#ff7755]Master the spectrum. Maximize your PPS.[/color][/font_size]
 
 [font_size=16]
-• [b][color=#ff4444]Click[/color][/b] task icons to grind cash & spark production.
-• [b][color=#ffaa22]Upgrade[/color][/b] payouts & speeds to shatter records.
-• [b][color=#44ff44]Automate[/color][/b] your empire with tireless Managers.
+• [b][color=#ff4444]Start[/color][/b] tasks to earn money and build momentum.
+• [b][color=#ffaa22]Upgrade[/color][/b] payouts and speeds to accelerate growth.
+• [b][color=#44ff44]Automate[/color][/b] production with Managers.
+• [b][color=#66ccff]Optimize[/color][/b] your strategy to climb the leaderboard.
 [/font_size]
 
-[font_size=14][color=#9988ff][i]Your financial journey starts now. 
+[font_size=14][color=#9988ff][i]
+Every purchase is a trade-off.
 
-Click Play Now to begin![/i][/color][/font_size][/center]"
+Spend money now to earn money faster later.
+
+Click Play to begin your run.
+[/i][/color][/font_size][/center]"
+fit_content = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="SplashSceneMargin/VBoxContainer" unique_id=111806090]
 layout_mode = 2

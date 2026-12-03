@@ -5,11 +5,11 @@ signal run_details_requested(run_data: Dictionary)
 
 
 @onready var rows := [
-    $MarginContainer/VBoxContainer/LeaderboardComponent1,
-    $MarginContainer/VBoxContainer/LeaderboardComponent2,
-    $MarginContainer/VBoxContainer/LeaderboardComponent3,
-    $MarginContainer/VBoxContainer/LeaderboardComponent4,
-    $MarginContainer/VBoxContainer/LeaderboardComponent5
+    $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent1,
+    $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent2,
+    $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent3,
+    $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent4,
+    $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent5
 ]
 
 func _ready() -> void:

@@ -26,5 +26,10 @@ vertical_alignment = 1
 layout_mode = 2
 text = "▼"
 
+[node name="RepeatTimer" type="Timer" parent="." unique_id=692801744]
+wait_time = 0.15
+
 [connection signal="pressed" from="VBoxContainer/Up" to="." method="_on_up_pressed"]
+[connection signal="button_down" from="VBoxContainer/Down" to="." method="_on_down_button_down"]
+[connection signal="button_up" from="VBoxContainer/Down" to="." method="_on_down_button_up"]
 [connection signal="pressed" from="VBoxContainer/Down" to="." method="_on_down_pressed"]

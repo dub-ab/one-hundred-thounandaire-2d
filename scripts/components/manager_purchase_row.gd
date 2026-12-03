@@ -41,13 +41,13 @@ var insufficient: InsufficientFeedback = (
 # ROYGBIV order.
 ##
 @onready var button_array: Array[Button] = [
-    $ManagerPurchaseHBox/RedButton,
-    $ManagerPurchaseHBox/OrangeButton,
-    $ManagerPurchaseHBox/YellowButton,
-    $ManagerPurchaseHBox/GreenButton,
-    $ManagerPurchaseHBox/BlueButton,
-    $ManagerPurchaseHBox/GrayButton,
-    $ManagerPurchaseHBox/VioletButton,
+    $PanelContainer/MarginContainer/ManagerPurchaseHBox/RedButton,
+    $PanelContainer/MarginContainer/ManagerPurchaseHBox/OrangeButton,
+    $PanelContainer/MarginContainer/ManagerPurchaseHBox/YellowButton,
+    $PanelContainer/MarginContainer/ManagerPurchaseHBox/GreenButton,
+    $PanelContainer/MarginContainer/ManagerPurchaseHBox/BlueButton,
+    $PanelContainer/MarginContainer/ManagerPurchaseHBox/GrayButton,
+    $PanelContainer/MarginContainer/ManagerPurchaseHBox/VioletButton,
 ]
 
 ##

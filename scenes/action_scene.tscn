@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://sub3mdsh03ac" path="res://scripts/action_scene.gd" id="1_qgfmg"]
 [ext_resource type="PackedScene" uid="uid://kxdjgqytgdar" path="res://scenes/components/task_row.tscn" id="1_wj2x5"]
 [ext_resource type="PackedScene" uid="uid://danb480kx525o" path="res://scenes/components/task_purchase_row.tscn" id="2_b7eie"]
-[ext_resource type="Script" uid="uid://btdxs61nkq670" path="res://scripts/components/augment_v_box.gd" id="3_6crn8"]
 [ext_resource type="PackedScene" uid="uid://bnmfxw6plhjud" path="res://scenes/components/speed_purchase_row.tscn" id="3_83nm4"]
 [ext_resource type="PackedScene" uid="uid://nheclfq48xye" path="res://scenes/components/manager_purchase_row.tscn" id="4_qgfmg"]
 [ext_resource type="PackedScene" uid="uid://d0x8twpf75gbo" path="res://scenes/components/goal_progress.tscn" id="7_pk5i1"]
@@ -22,10 +21,18 @@ corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h45xw"]
 bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="GDScript" id="GDScript_6crn8"]
+script/source = "extends VBoxContainer
+"
 
 [node name="ActionScene" type="PanelContainer" unique_id=1347565267]
 anchors_preset = 8
@@ -33,10 +40,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -646.5
-offset_top = -286.5
-offset_right = 646.5
-offset_bottom = 286.5
+offset_left = -625.0
+offset_top = -294.0
+offset_right = 625.0
+offset_bottom = 294.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_24pys")
@@ -66,9 +73,10 @@ theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
 [node name="HUDVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=1072456219]
-custom_minimum_size = Vector2(180, 0)
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-theme_override_constants/separation = 45
+size_flags_vertical = 4
+theme_override_constants/separation = 16
 
 [node name="ClockVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox" unique_id=711241349]
 layout_mode = 2
@@ -141,6 +149,10 @@ theme_override_font_sizes/font_size = 20
 text = "GOAL"
 horizontal_alignment = 1
 
+[node name="GoalProgress" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox" unique_id=728729543 instance=ExtResource("7_pk5i1")]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="PercentValue" type="Label" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox" unique_id=1534170811]
 layout_mode = 2
 size_flags_vertical = 6
@@ -148,14 +160,10 @@ theme_override_font_sizes/font_size = 22
 text = "72%"
 horizontal_alignment = 1
 
-[node name="GoalProgress" parent="ActionMarginContainer/HBoxContainer/PanelContainer/MarginContainer/HUDVBox/GoalVBox" unique_id=728729543 instance=ExtResource("7_pk5i1")]
-layout_mode = 2
-size_flags_vertical = 3
-
 [node name="VBoxContainer" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer" unique_id=2123715197]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 22
 
 [node name="TasksVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/VBoxContainer" unique_id=789185200]
 layout_mode = 2
@@ -183,15 +191,18 @@ layout_mode = 2
 
 [node name="AugmentVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/VBoxContainer" unique_id=125112340]
 layout_mode = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 22
 alignment = 1
-script = ExtResource("3_6crn8")
+script = SubResource("GDScript_6crn8")
 
 [node name="TaskPurchaseRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox" unique_id=282968524 instance=ExtResource("2_b7eie")]
 layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="SpeedPurchaseRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox" unique_id=53753941 instance=ExtResource("3_83nm4")]
 layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="ManagerPurchaseRow" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox" unique_id=1768312855 instance=ExtResource("4_qgfmg")]
 layout_mode = 2
+size_flags_horizontal = 2

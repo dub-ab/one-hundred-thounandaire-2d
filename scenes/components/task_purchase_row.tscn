@@ -3,94 +3,66 @@
 [ext_resource type="Script" uid="uid://ebrv8wigsw2b" path="res://scripts/components/task_purchase_row.gd" id="1_mvlhe"]
 
 [node name="TaskPurchaseRow" type="VBoxContainer" unique_id=282968524]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 67.0
-grow_horizontal = 2
-size_flags_horizontal = 3
 script = ExtResource("1_mvlhe")
 
 [node name="TaskPurchaseLabel" type="Label" parent="." unique_id=296308367]
 layout_mode = 2
+size_flags_horizontal = 0
 text = "Buy More Task Payout"
 
-[node name="TaskPurchaseHBox" type="HBoxContainer" parent="." unique_id=1556114493]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=420704402]
 layout_mode = 2
-theme_override_constants/separation = 12
 
-[node name="Control" type="Control" parent="TaskPurchaseHBox" unique_id=948102896]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=470088738]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="TaskPurchaseHBox" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1556114493]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 24
 
-[node name="RedButton" type="Button" parent="TaskPurchaseHBox" unique_id=541569464]
-custom_minimum_size = Vector2(125, 40)
+[node name="RedButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=541569464]
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "123
 "
 
-[node name="Control2" type="Control" parent="TaskPurchaseHBox" unique_id=1694245405]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="OrangeButton" type="Button" parent="TaskPurchaseHBox" unique_id=417241872]
-custom_minimum_size = Vector2(125, 40)
+[node name="OrangeButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=417241872]
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "123
 "
 
-[node name="Control3" type="Control" parent="TaskPurchaseHBox" unique_id=565146739]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="YellowButton" type="Button" parent="TaskPurchaseHBox" unique_id=1102710326]
-custom_minimum_size = Vector2(125, 40)
+[node name="YellowButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=1102710326]
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "123
 "
 
-[node name="Control4" type="Control" parent="TaskPurchaseHBox" unique_id=1703548959]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="GreenButton" type="Button" parent="TaskPurchaseHBox" unique_id=1486103052]
-custom_minimum_size = Vector2(125, 40)
+[node name="GreenButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=1486103052]
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "123
 "
 
-[node name="Control5" type="Control" parent="TaskPurchaseHBox" unique_id=247763590]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="BlueButton" type="Button" parent="TaskPurchaseHBox" unique_id=643279270]
-custom_minimum_size = Vector2(125, 40)
+[node name="BlueButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=643279270]
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "123
 "
 
-[node name="Control6" type="Control" parent="TaskPurchaseHBox" unique_id=972411816]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="GrayButton" type="Button" parent="TaskPurchaseHBox" unique_id=2045526838]
-custom_minimum_size = Vector2(125, 40)
+[node name="GrayButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=2045526838]
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 text = "123
 "
 
-[node name="Control7" type="Control" parent="TaskPurchaseHBox" unique_id=250599876]
+[node name="VioletButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=1274460468]
+custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
-size_flags_horizontal = 3
+text = "123"
 
-[node name="VioletButton" type="Button" parent="TaskPurchaseHBox" unique_id=1274460468]
-custom_minimum_size = Vector2(125, 40)
-layout_mode = 2
-text = "123
-"
-
-[node name="Control8" type="Control" parent="TaskPurchaseHBox" unique_id=1626512342]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[connection signal="mouse_entered" from="TaskPurchaseHBox/RedButton" to="." method="_on_red_button_mouse_entered"]
-[connection signal="mouse_exited" from="TaskPurchaseHBox/RedButton" to="." method="_on_red_button_mouse_exited"]
