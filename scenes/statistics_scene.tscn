@@ -4,23 +4,27 @@
 [ext_resource type="Script" uid="uid://dnhvsf2wip771" path="res://addons/tau-plot/plot/plot.gd" id="1_qea27"]
 
 [node name="StatisticsScene" type="PanelContainer" unique_id=583374412]
-anchors_preset = 8
+custom_minimum_size = Vector2(0, 500)
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -640.0
-offset_top = -331.0
-offset_right = 640.0
-offset_bottom = 331.0
+anchor_bottom = 1.0
+offset_left = -606.0
+offset_top = -638.0
+offset_right = 606.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 script = ExtResource("1_24pys")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=311811117]
 layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1575171477]
 layout_mode = 2
@@ -30,16 +34,16 @@ layout_mode = 2
 text = "Run Statistics"
 
 [node name="MyPlot" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1456406167]
-custom_minimum_size = Vector2(1280, 600)
+custom_minimum_size = Vector2(1200, 550)
 clip_contents = true
 layout_mode = 2
+size_flags_vertical = 4
 theme_type_variation = &"TauPlot"
 script = ExtResource("1_qea27")
 metadata/_custom_type_script = "uid://dnhvsf2wip771"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1868743780]
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="LeftSpace" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1434868091]
 layout_mode = 2

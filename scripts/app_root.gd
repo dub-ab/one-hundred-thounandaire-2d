@@ -186,7 +186,6 @@ func _connect_scene_signals(
                 )
         
         "statistics":
-            print("> > > The statistics scene has been hoisted. ")
             if scene.has_signal(
                 "back_requested"
             ):
@@ -243,10 +242,11 @@ func _on_game_over_reached(
     print(final_score)
     print(final_time)
 
-    if GameManager.is_eligible_to_save:
+    if GameManager.eligible_to_save:
         switch_scene("save")
     else:
         GameManager.run_view_mode = GameManager.RunViewMode.LIVE
+        print("-->  Sorry.  Not eligible to save.")
         switch_scene("game_over")
 
 

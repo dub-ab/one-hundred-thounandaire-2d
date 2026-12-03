@@ -271,14 +271,28 @@ func on_game_over(elapsed_ms: int) -> void:
 # HIGHSCORES
 func is_eligible_to_save(elapsed_ms: int) -> bool:
     if highscores.size() < 5:
+        print(
+            "ELIGIBLE: leaderboard only has ",
+            highscores.size(),
+            " entries."
+        )
         return true
 
     var current_pps := float(final_score) / (float(elapsed_ms) / 1000.0)
+    print("Current PPS:", current_pps)
 
     var lowest_pps := INF
     var lowest_time := 0
 
     for entry in highscores:
+        print(
+            "Existing Entry -> ",
+            entry.get("initials", "---"),
+            " PPS:",
+            entry.get("pps", 0.0),
+            " Time:",
+            entry.get("time_ms", 0)
+        )
         var pps := float(entry.get("pps", 0.0))
 
         if pps < lowest_pps:
@@ -291,13 +305,23 @@ func is_eligible_to_save(elapsed_ms: int) -> bool:
             if time_ms > lowest_time:
                 lowest_time = time_ms
 
-    return (
+    var eligible := (
         current_pps > lowest_pps
         or (
             is_equal_approx(current_pps, lowest_pps)
             and elapsed_ms < lowest_time
         )
     )
+    print(
+        "Lowest PPS:",
+        lowest_pps,
+        " Lowest Time:",
+        lowest_time,
+        " Eligible:",
+        eligible
+    )
+
+    return eligible
 
 func get_final_pps() -> float:
     if final_time <= 0.0:
@@ -377,6 +401,18 @@ func load_highscores() -> void:
 
 
 func save_highscores_to_disk() -> void:
+    print(
+        "Saving ", highscores.size(), " highscores to disk."
+    )
+    
+    for entry in highscores:
+        print(
+            entry["initials"],
+            " PPS:",
+            entry["pps"]
+        )
+
+
     var file := FileAccess.open(
         HIGHSCORE_FILE,
         FileAccess.WRITE
@@ -413,8 +449,35 @@ func save_highscore(player_initials: String) -> void:
 
     sort_highscores()
 
+    print("=== BEFORE TRIM ===")
+    for i in highscores.size():
+        print(
+            i + 1,
+            ". ",
+            highscores[i]["initials"],
+            " PPS:",
+            highscores[i]["pps"]
+        )
+
     while highscores.size() > 5:
+        var removed = highscores.back()
+        print(
+            "REMOVING: ", removed["initials"],
+            "PPS: ", removed["pps"]
+        )
+
         highscores.pop_back()
+    
+    print("=== AFTER TRIM ===")
+    for i in highscores.size():
+        print(
+            i + 1,
+            ". ",
+            highscores[i]["initials"],
+            " PPS:",
+            highscores[i]["pps"]
+        )
+    print("Final leaderboard size:", highscores.size())
 
     save_highscores_to_disk()
 
@@ -714,7 +777,7 @@ func get_payout_tooltip(task: Dictionary) -> String:
     var next: float = current + task.payout_increment
 
     return (
-        "%s Payout Upgrade\n" +
+        "%s Payout\n" +
         "Cost: %s\n" +
         "%d → %d (+%d)"
     ) % [
@@ -731,7 +794,7 @@ func get_speed_tooltip(task: Dictionary) -> String:
     var next := current * 0.90
 
     return (
-        "%s Speed Upgrade\n" +
+        "%s Speed\n" +
         "Cost: %s\n" +
         "%.2fs → %.2fs"
     ) % [
@@ -749,14 +812,14 @@ func get_manager_tooltip(task: Dictionary) -> String:
     if task.owned:
         return (
             "%s Manager\n" +
-            "Purchased\n" +
-            "Automatically runs tasks."
+            "Owned\n" +
+            "Automate tasks."
         ) % task["name"]
 
     return (
         "%s Manager\n" +
         "Cost: %s\n" +
-        "Automatically runs tasks."
+        "Automate tasks."
     ) % [
         task["name"],
         GameManager.format_money(

@@ -47,5 +47,4 @@ func setup(
 
 
 func _on_details_button_pressed() -> void:
-    print("i'm requesting run details but?")
     run_details_requested.emit(run_data)
