@@ -257,19 +257,19 @@ func check_end_game_condition() -> void:
         )
 
 
-func on_game_over(elapsed_ms: int) -> void:
-    if is_game_over:
-        return
+# func on_game_over(elapsed_ms: int) -> void:
+#     if is_game_over:
+#         return
     
-    is_game_over = true
+#     is_game_over = true
 
-    eligible_to_save = is_eligible_to_save(
-        elapsed_ms
-    )
+#     eligible_to_save = is_eligible_to_save(
+#         elapsed_ms
+#     )
 
 
 # HIGHSCORES
-func is_eligible_to_save(elapsed_ms: int) -> bool:
+func is_eligible_to_save(time) -> bool:
     if highscores.size() < 5:
         print(
             "ELIGIBLE: leaderboard only has ",
@@ -278,7 +278,7 @@ func is_eligible_to_save(elapsed_ms: int) -> bool:
         )
         return true
 
-    var current_pps := float(final_score) / (float(elapsed_ms) / 1000.0)
+    var current_pps := float(final_score) / (float(time))
     print("Current PPS:", current_pps)
 
     var lowest_pps := INF
@@ -305,11 +305,11 @@ func is_eligible_to_save(elapsed_ms: int) -> bool:
             if time_ms > lowest_time:
                 lowest_time = time_ms
 
-    var eligible := (
+    var eligible: bool = (
         current_pps > lowest_pps
         or (
             is_equal_approx(current_pps, lowest_pps)
-            and elapsed_ms < lowest_time
+            and time < lowest_time
         )
     )
     print(
@@ -519,7 +519,7 @@ func format_time(t: float) -> String:
 
     var milliseconds: int = int((t - floor(t)) * 1000.0)
 
-    return "%02d:%02d.%03d" % [
+    return "%d:%02d.%03d" % [
 
         minutes,
         seconds,

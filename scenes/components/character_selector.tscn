@@ -13,6 +13,8 @@ layout_mode = 2
 
 [node name="Up" type="Button" parent="VBoxContainer" unique_id=534860072]
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "▲"
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=873905973]
@@ -24,6 +26,8 @@ vertical_alignment = 1
 
 [node name="Down" type="Button" parent="VBoxContainer" unique_id=1667201204]
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "▼"
 
 [node name="RepeatTimer" type="Timer" parent="." unique_id=692801744]

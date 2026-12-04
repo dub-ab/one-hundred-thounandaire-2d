@@ -3,7 +3,7 @@ extends PanelContainer
 signal back_requested
 signal run_details_requested(run_data: Dictionary)
 
-
+@onready var color_rect := $MarginContainer/ResetConfirmationPopup/ColorRect
 @onready var rows := [
     $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent1,
     $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent2,
@@ -38,3 +38,10 @@ func _on_back_button_pressed() -> void:
 
 func _on_run_details_requested(run_data: Dictionary) -> void:
     run_details_requested.emit(run_data)
+
+
+func _on_reset_button_pressed() -> void:
+    color_rect.visible = false
+    color_rect.anchors_preset = PRESET_FULL_RECT
+    color_rect.color = Color(0, 0, 0, 0.75)
+    color_rect.mouse_filter = Control.MOUSE_FILTER_STOP

@@ -40,8 +40,7 @@ signal exit_requested
     $GameOverMarginContainer/VBoxContainer/GridContainer2/TimeHBoxContainer/TimeValue
 @onready var score_value: Label = \
     $GameOverMarginContainer/VBoxContainer/GridContainer2/ScoreHBoxContainer/ScoreValue
-@onready var spent_value: Label = \
-    $GameOverMarginContainer/VBoxContainer/GridContainer2/SpentHBoxContainer/SpentValue
+
 @onready var efficiency_value: Label = \
     $GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer/EfficiencyValue
 
@@ -107,7 +106,7 @@ func _ready() -> void:
         game_over_label.text = "WINNER"
         game_over_label.add_theme_color_override(
             "font_color",
-            Color("9988ff")
+            Color("ffdd44")
         )
     else:
         game_over_label.text = "Game Over"
@@ -124,9 +123,6 @@ func _ready() -> void:
         run["time_ms"] / 1000.0
     )
 
-    spent_value.text = GameManager.format_money(
-        run["total_spent"]
-    )
 
     efficiency_value.text = (
         "%.2f points/sec"

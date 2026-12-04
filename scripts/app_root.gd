@@ -27,6 +27,9 @@ extends Control
 @onready var scene_container = \
     $MainVBox/SceneHost/CurrentSceneContainer
 
+@onready var settings_panel = $SettingsPanel
+@onready var game_pause_label = $SettingsPanel/MarginContainer/SettingsVBox/GamePauseLabel
+
 
 # ------------------------------------------------------------------
 # Settings UI References
@@ -71,6 +74,8 @@ func _ready() -> void:
         _on_highscore_saved
     )
     _initialize_audio_settings()
+
+    game_pause_label.visible = false
 
     # Initial scene.
     switch_scene("splash")
@@ -242,6 +247,9 @@ func _on_game_over_reached(
     print(final_score)
     print(final_time)
 
+    GameManager.eligible_to_save = GameManager.is_eligible_to_save(final_time)
+
+
     if GameManager.eligible_to_save:
         switch_scene("save")
     else:
@@ -295,19 +303,21 @@ func _on_exit_requested() -> void:
 func _on_settings_button_pressed() -> void:
     GameManager.is_game_paused = true
 
-    $SettingsPanel.visible = true
+    if GameManager.is_game_paused and GameManager.clock_started:
+        game_pause_label.visible = true
+    settings_panel.visible = true
 
 
 func _on_x_button_pressed() -> void:
     GameManager.is_game_paused = false
-
-    $SettingsPanel.visible = false
+    $SettingsPanel/MarginContainer/SettingsVBox/GamePauseLabel.visible = false
+    settings_panel.visible = false
 
 
 func _on_close_button_pressed() -> void:
     GameManager.is_game_paused = false
-
-    $SettingsPanel.visible = false
+    $SettingsPanel/MarginContainer/SettingsVBox/GamePauseLabel.visible = false
+    settings_panel.visible = false
 
 
 # ------------------------------------------------------------------
@@ -337,4 +347,4 @@ func _on_sfx_volume_value_changed(
 ) -> void:
     AudioManager.set_sfx_volume(value)
 
-    AudioManager.play_buy_click()
+    AudioManager.play_task_complete()

@@ -57,6 +57,8 @@ size_flags_horizontal = 3
 [node name="SettingsButton" type="Button" parent="MainVBox/Header/HeaderHBox" unique_id=1952885156]
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "⚙"
 
 [node name="SceneHost" type="PanelContainer" parent="MainVBox" unique_id=1560503325]
@@ -78,11 +80,15 @@ text = "No Scene Loaded"
 
 [node name="SettingsPanel" type="PanelContainer" parent="." unique_id=703407730]
 visible = false
-custom_minimum_size = Vector2(1000, 600)
-layout_mode = 0
-offset_top = 100.0
-offset_right = 1280.0
-offset_bottom = 700.0
+custom_minimum_size = Vector2(1000, 640)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -261.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_uvmhc")
 
 [node name="XButton" type="Button" parent="SettingsPanel" unique_id=1893397465]
@@ -90,6 +96,8 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 mouse_default_cursor_shape = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "X"
 
 [node name="MarginContainer" type="MarginContainer" parent="SettingsPanel" unique_id=116330103]
@@ -117,6 +125,11 @@ horizontal_alignment = 1
 [node name="RightSpacer" type="Control" parent="SettingsPanel/MarginContainer/SettingsVBox/HBoxContainer" unique_id=2042525543]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="GamePauseLabel" type="Label" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=1712067644]
+layout_mode = 2
+text = "Game Paused"
+horizontal_alignment = 1
 
 [node name="MusicCheckBox" type="CheckBox" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=682344853]
 layout_mode = 2
@@ -150,6 +163,8 @@ custom_minimum_size = Vector2(160, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Close"
 
 [connection signal="pressed" from="MainVBox/Header/HeaderHBox/SettingsButton" to="." method="_on_settings_button_pressed"]

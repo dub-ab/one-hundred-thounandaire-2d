@@ -44,6 +44,9 @@ text = "DATE"
 [node name="DetailsButton" type="Button" parent="HBoxContainer" unique_id=869143317]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Details"
 
 [connection signal="pressed" from="HBoxContainer/DetailsButton" to="." method="_on_details_button_pressed"]

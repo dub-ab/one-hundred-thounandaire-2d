@@ -33,12 +33,13 @@ script = ExtResource("1_64dwf")
 [node name="GameOverMarginContainer" type="MarginContainer" parent="." unique_id=1381412507]
 layout_mode = 2
 theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 8
+theme_override_constants/margin_top = 22
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 8
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer" unique_id=1080955570]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="GameOverLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer" unique_id=1868216198]
 layout_mode = 2
@@ -46,13 +47,19 @@ theme_override_font_sizes/font_size = 32
 text = "Game Over"
 horizontal_alignment = 1
 
+[node name="SpaceControl" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1124514115]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
 [node name="GridContainer2" type="GridContainer" parent="GameOverMarginContainer/VBoxContainer" unique_id=506355611]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/h_separation = 48
+theme_override_constants/v_separation = 8
 columns = 3
 
-[node name="TimeHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=2124112835]
+[node name="TimeHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1115314395]
 layout_mode = 2
 
 [node name="TimeLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=1583663506]
@@ -61,17 +68,15 @@ theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
 theme_override_font_sizes/font_size = 20
 text = "Time"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TimeValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=1341602324]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
 text = "00:00.000"
+horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1948647603]
-custom_minimum_size = Vector2(25, 0)
-layout_mode = 2
-
-[node name="ScoreHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=277050949]
+[node name="ScoreHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1738426915]
 layout_mode = 2
 
 [node name="ScoreLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=430074225]
@@ -85,39 +90,26 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
 text = "100,000"
-
-[node name="SpentHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=2080446155]
-layout_mode = 2
-
-[node name="SpentLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=204241148]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
-text = "Spent"
 horizontal_alignment = 1
 
-[node name="SpentValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=1997310238]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
-text = "12,345"
-
-[node name="Control2" type="Control" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=692422266]
-layout_mode = 2
-
-[node name="EfficiencyHBoxContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=342105881]
+[node name="EfficiencyHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=334957530]
 layout_mode = 2
 
 [node name="EfficiencyLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=501092609]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
 text = "Efficiency"
+horizontal_alignment = 1
 
 [node name="EfficiencyValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=1134055901]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
 text = "100.00 points/sec"
+horizontal_alignment = 1
 
-[node name="SpaceControl" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1124514115]
-custom_minimum_size = Vector2(0, 25)
+[node name="SpaceControl2" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1028874189]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
 [node name="GridContainer" type="GridContainer" parent="GameOverMarginContainer/VBoxContainer" unique_id=626875163]
@@ -332,8 +324,8 @@ layout_mode = 2
 text = "✔"
 horizontal_alignment = 1
 
-[node name="SpaceControl2" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1028874189]
-custom_minimum_size = Vector2(0, 155)
+[node name="SpaceControl3" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=924946519]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
 [node name="ButtonRowContainer" type="HBoxContainer" parent="GameOverMarginContainer/VBoxContainer" unique_id=1572613371]
@@ -345,17 +337,23 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Continue
 "
 
 [node name="GraphButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1111200749]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Graph"
 
 [node name="ExitButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=2119695739]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Exit
 "
 

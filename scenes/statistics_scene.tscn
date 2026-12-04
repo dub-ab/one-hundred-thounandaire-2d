@@ -52,6 +52,8 @@ size_flags_horizontal = 3
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=281520668]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Back"
 
 [node name="CenterSpace" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=762322995]
@@ -61,6 +63,8 @@ size_flags_horizontal = 3
 [node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2007904632]
 custom_minimum_size = Vector2(120, 45)
 layout_mode = 2
+theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Exit"
 
 [node name="RightSpace" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=376216046]
