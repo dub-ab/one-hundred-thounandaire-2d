@@ -3,6 +3,9 @@ extends PanelContainer
 signal back_requested
 signal run_details_requested(run_data: Dictionary)
 
+@onready var reset_line_edit := $MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ResetLineEdit
+@onready var delete_button := $MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DeleteButton
+@onready var reset_confirmation := $MarginContainer/ResetConfirmationPopup
 @onready var color_rect := $MarginContainer/ResetConfirmationPopup/ColorRect
 @onready var rows := [
     $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent1,
@@ -13,6 +16,13 @@ signal run_details_requested(run_data: Dictionary)
 ]
 
 func _ready() -> void:
+    reset_confirmation.visible = false
+    delete_button.disabled = true
+
+    color_rect.anchors_preset = PRESET_FULL_RECT
+    color_rect.color = Color(0, 0, 0, 1.0)
+    color_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+
     populate()
 
 
@@ -27,10 +37,12 @@ func populate() -> void:
             i + 1,
             GameManager.highscores[i]
         )
-
-        rows[i].run_details_requested.connect(
+        if not rows[i].run_details_requested.is_connected(
             _on_run_details_requested
-        )
+        ):
+            rows[i].run_details_requested.connect(
+                _on_run_details_requested
+            )
 
 
 func _on_back_button_pressed() -> void:
@@ -41,7 +53,29 @@ func _on_run_details_requested(run_data: Dictionary) -> void:
 
 
 func _on_reset_button_pressed() -> void:
-    color_rect.visible = false
-    color_rect.anchors_preset = PRESET_FULL_RECT
-    color_rect.color = Color(0, 0, 0, 0.75)
-    color_rect.mouse_filter = Control.MOUSE_FILTER_STOP
+    reset_line_edit.clear()
+    reset_line_edit.grab_focus()
+    reset_confirmation.visible = true
+
+
+func _on_cancel_button_pressed() -> void:
+    reset_confirmation.visible = false
+    reset_confirmation.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func _on_reset_line_edit_text_changed(new_text: String) -> void:
+    delete_button.disabled = (
+        new_text.strip_edges() != "RESET"
+    )
+
+
+func _on_delete_button_pressed() -> void:
+    GameManager.highscores.clear()
+
+    GameManager.save_highscores_to_disk()
+
+    populate()
+
+    reset_confirmation.visible = false
+    reset_confirmation.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+    print("high scores cleared")

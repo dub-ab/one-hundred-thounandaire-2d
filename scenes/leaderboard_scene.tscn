@@ -146,51 +146,78 @@ text = "RESET"
 
 [node name="ResetConfirmationPopup" type="Control" parent="MarginContainer" unique_id=1361176146]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer/ResetConfirmationPopup" unique_id=623744993]
-visible = false
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.75000006)
 
 [node name="CenterContainer" type="CenterContainer" parent="MarginContainer/ResetConfirmationPopup/ColorRect" unique_id=2020565177]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchor_right = 1.0
+anchor_bottom = 1.0
 
 [node name="PanelContainer" type="PanelContainer" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer" unique_id=1437834936]
+custom_minimum_size = Vector2(400, 200)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer" unique_id=110543703]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer" unique_id=642017501]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer" unique_id=110543703]
 layout_mode = 2
 
-[node name="WarningLabel" type="Label" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/VBoxContainer" unique_id=804384929]
+[node name="WarningLabel" type="Label" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=804384929]
 layout_mode = 2
-text = "Warning"
+theme_override_font_sizes/font_size = 24
+text = "⚠ WARNING ⚠"
+horizontal_alignment = 1
 
-[node name="MessageLabel" type="Label" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/VBoxContainer" unique_id=615979026]
+[node name="MessageLabel" type="Label" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=615979026]
 layout_mode = 2
-text = "Message"
+text = "This will permanently delete all current leaderboard entries.
 
-[node name="ResetLineEdit" type="Control" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/VBoxContainer" unique_id=1419426988]
+This action cannot be undone.
+
+Type \"RESET\" to continue."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ResetLineEdit" type="LineEdit" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=292925712]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/VBoxContainer/ResetLineEdit" unique_id=2586780]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=755082761]
+layout_mode = 2
 
-[node name="CancelButton" type="Button" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/VBoxContainer/ResetLineEdit/HBoxContainer" unique_id=210485376]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2586780]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="CancelButton" type="Button" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=210485376]
 layout_mode = 2
 theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Cancel	"
 
-[node name="DeleteButton" type="Button" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/VBoxContainer/ResetLineEdit/HBoxContainer" unique_id=2049200705]
+[node name="SpacerControl" type="Control" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=834864799]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+
+[node name="DeleteButton" type="Button" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2049200705]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
-text = "Delete"
+text = "Delete All Scores"
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="text_changed" from="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ResetLineEdit" to="." method="_on_reset_line_edit_text_changed"]
+[connection signal="pressed" from="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]
