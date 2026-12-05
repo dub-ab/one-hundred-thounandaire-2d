@@ -149,9 +149,9 @@ size_flags_horizontal = 3
 [node name="ResetButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1031298239]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
-tooltip_text = "Reset High Scores"
+tooltip_text = "Reset All Scores"
 theme_override_colors/font_color = Color(1, 0.5019608, 0.5019608, 1)
-text = "RESET"
+text = "RESET ALL SCORES"
 
 [node name="ResetConfirmationPopup" type="Control" parent="MarginContainer" unique_id=1361176146]
 visible = false

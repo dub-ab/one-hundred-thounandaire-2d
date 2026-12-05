@@ -339,7 +339,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
-text = "Continue
+text = "Back
 "
 
 [node name="GraphButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1111200749]
