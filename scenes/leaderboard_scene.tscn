@@ -95,6 +95,15 @@ text = "Date"
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=634547217]
 layout_mode = 2
 
+[node name="EmptyLeaderboardLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1143770160]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "No scores yet.
+
+Be the first player to reach $100,000!"
+horizontal_alignment = 1
+
 [node name="LeaderboardComponent1" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=847040215 instance=ExtResource("1_indre")]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -145,6 +154,7 @@ theme_override_colors/font_color = Color(1, 0.5019608, 0.5019608, 1)
 text = "RESET"
 
 [node name="ResetConfirmationPopup" type="Control" parent="MarginContainer" unique_id=1361176146]
+visible = false
 layout_mode = 2
 mouse_filter = 2
 

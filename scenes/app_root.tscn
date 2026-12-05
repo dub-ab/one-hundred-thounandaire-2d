@@ -142,6 +142,9 @@ text = "Music
 layout_mode = 2
 mouse_default_cursor_shape = 2
 value = 10.0
+tick_count = 4
+ticks_on_borders = true
+ticks_position = 3
 
 [node name="SfxCheckBox" type="CheckBox" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=131205006]
 layout_mode = 2
@@ -153,6 +156,9 @@ text = "Sound Effects"
 layout_mode = 2
 mouse_default_cursor_shape = 2
 value = 10.0
+tick_count = 4
+ticks_on_borders = true
+ticks_position = 3
 
 [node name="Control" type="Control" parent="SettingsPanel/MarginContainer/SettingsVBox" unique_id=958022041]
 custom_minimum_size = Vector2(0, 35)

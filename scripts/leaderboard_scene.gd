@@ -3,6 +3,7 @@ extends PanelContainer
 signal back_requested
 signal run_details_requested(run_data: Dictionary)
 
+@onready var empty_label := $MarginContainer/HBoxContainer/VBoxContainer/EmptyLeaderboardLabel
 @onready var reset_line_edit := $MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ResetLineEdit
 @onready var delete_button := $MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DeleteButton
 @onready var reset_confirmation := $MarginContainer/ResetConfirmationPopup
@@ -15,7 +16,24 @@ signal run_details_requested(run_data: Dictionary)
     $MarginContainer/HBoxContainer/VBoxContainer/LeaderboardComponent5
 ]
 
+func refresh_leaderboard() -> void:
+    if GameManager.highscores.is_empty():
+        print("No scores yet")
+        empty_label.show()
+
+        for row in rows:
+            row.hide()
+
+        return
+
+    empty_label.hide()
+
 func _ready() -> void:
+    empty_label.visible = false
+    empty_label.horizontal_alignment = 1
+    empty_label.autowrap_mode = 3
+    
+
     reset_confirmation.visible = false
     delete_button.disabled = true
 
@@ -24,6 +42,7 @@ func _ready() -> void:
     color_rect.mouse_filter = Control.MOUSE_FILTER_STOP
 
     populate()
+    refresh_leaderboard()
 
 
 func populate() -> void:
@@ -74,6 +93,7 @@ func _on_delete_button_pressed() -> void:
     GameManager.save_highscores_to_disk()
 
     populate()
+    refresh_leaderboard()
 
     reset_confirmation.visible = false
     reset_confirmation.mouse_filter = Control.MOUSE_FILTER_IGNORE

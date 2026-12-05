@@ -1,10 +1,10 @@
-# 100_000aire
+# One Hundred Thousandaire 2D
 
 *A Godot 4 Idle Progression Game*
 
 Race against the clock to see how quickly you can earn **$100,000**.
 
-100_000aire is a Godot recreation and evolution of the original Python-based *One Hundred Thousandaire* simulation. Balance upgrades, automation, and purchasing decisions to build wealth as efficiently as possible and secure a spot on the leaderboard.
+***One Hundred Thousandaire 2D*** is a Godot recreation and evolution of the original Python-based *One Hundred Thousandaire* simulation. Balance upgrades, automation, and purchasing decisions to build wealth as efficiently as possible and secure a spot on the leaderboard.
 
 ---
 
@@ -146,6 +146,7 @@ This makes it possible to:
 - Balance payout and speed upgrades.
 - Watch your PPS (Points Per Second).
 - Analyze completed runs to improve your strategy.
+- Opening the Settings menu pauses gameplay and the game timer.
 
 ---
 
@@ -153,13 +154,12 @@ This makes it possible to:
 
 - Godot 4
 - GDScript
-- JSON persistence
 
 ---
 
 ## Inspiration
 
-100_000aire began as a Python simulation project and has been rebuilt in Godot 4 with a strong focus on replayability, analytics, optimization, and leaderboard competition.
+***One Hundred Thousandaire 2D*** began as a Python simulation project and has been rebuilt in Godot 4 with a strong focus on replayability, analytics, optimization, and leaderboard competition.
 
 The goal remains simple:
 

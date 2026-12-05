@@ -48,7 +48,7 @@ text = "Game Over"
 horizontal_alignment = 1
 
 [node name="SpaceControl" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1124514115]
-custom_minimum_size = Vector2(0, 50)
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
 [node name="GridContainer2" type="GridContainer" parent="GameOverMarginContainer/VBoxContainer" unique_id=506355611]
