@@ -167,6 +167,13 @@ func _connect_scene_signals(
                         GameManager.load_highscores()
                         switch_scene("leaderboard")
                 )
+            if scene.has_signal(
+                "exit_requested"
+            ):
+                scene.exit_requested.connect(
+                    _on_exit_requested
+                )
+
 
         "game_over":
             if scene.has_signal(
