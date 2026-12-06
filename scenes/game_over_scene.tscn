@@ -333,7 +333,7 @@ layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 20
 
-[node name="ContinueButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1802991918]
+[node name="GameOverBackButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1802991918]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -357,6 +357,6 @@ theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Exit
 "
 
-[connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/GameOverBackButton" to="." method="_on_game_over_back_button_pressed"]
 [connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/GraphButton" to="." method="_on_graph_button_pressed"]
 [connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/ExitButton" to="." method="_on_exit_button_pressed"]

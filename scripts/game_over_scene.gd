@@ -22,7 +22,7 @@ extends PanelContainer
 # ------------------------------------------------------------------
 
 ## Player wants to start another run.
-signal continue_requested
+signal game_over_back_requested
 
 ## Player wants to review run statistics.
 signal graph_requested
@@ -194,9 +194,8 @@ func populate_grid(
 # Notify AppRoot that the player wants
 # to start a new run.
 ##
-func _on_continue_button_pressed() -> void:
-    continue_requested.emit()
-
+func _on_game_over_back_button_pressed() -> void:
+    game_over_back_requested.emit()
 
 ##
 # Notify AppRoot that the player wants

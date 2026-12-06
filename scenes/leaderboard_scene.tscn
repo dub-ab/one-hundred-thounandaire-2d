@@ -58,36 +58,43 @@ layout_mode = 2
 [node name="HeaderRow" type="PanelContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=868474383]
 layout_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow" unique_id=1134521317]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow" unique_id=156312503]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer" unique_id=1134521317]
 layout_mode = 2
 columns = 6
 
-[node name="RankHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=821178409]
+[node name="RankHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=821178409]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "#"
 
-[node name="InitialsHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=589704540]
+[node name="InitialsHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=589704540]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Initials"
 
-[node name="ScoreHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=370482719]
+[node name="ScoreHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=370482719]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Score"
 
-[node name="PPSHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=25229357]
+[node name="PPSHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=25229357]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "PPS"
 
-[node name="TimeHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=666972900]
+[node name="TimeHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=666972900]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Time"
 
-[node name="DateHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/GridContainer" unique_id=73415412]
+[node name="DateHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=73415412]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Date"
@@ -127,7 +134,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="BackButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=625008039]
+[node name="LeaderboardBackButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=625008039]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -226,7 +233,7 @@ theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Delete All Scores"
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/LeaderboardBackButton" to="." method="_on_leaderboard_back_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2/ResetButton" to="." method="_on_reset_button_pressed"]
 [connection signal="text_changed" from="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ResetLineEdit" to="." method="_on_reset_line_edit_text_changed"]
 [connection signal="pressed" from="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]

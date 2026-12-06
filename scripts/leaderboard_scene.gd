@@ -1,6 +1,6 @@
 extends PanelContainer
 
-signal back_requested
+signal leaderboard_back_requested
 signal run_details_requested(run_data: Dictionary)
 
 @onready var empty_label := $MarginContainer/HBoxContainer/VBoxContainer/EmptyLeaderboardLabel
@@ -64,8 +64,8 @@ func populate() -> void:
             )
 
 
-func _on_back_button_pressed() -> void:
-    back_requested.emit()
+func _on_leaderboard_back_button_pressed() -> void:
+    leaderboard_back_requested.emit()
 
 func _on_run_details_requested(run_data: Dictionary) -> void:
     run_details_requested.emit(run_data)

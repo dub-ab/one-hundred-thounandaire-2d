@@ -44,6 +44,7 @@ const TASK_COLORS := {
     7: {"bg": Color(0.1, 0, 0.15), "fg": Color(0.9, 0.2, 1), "button": Color(0.7, 0.1, 0.8), "text": Color.WHITE, "border": Color(0.6, 0.1, 0.7)}
 }
 
+## Original Default Tasks
 const DEFAULT_TASKS := [
     {
         "name": "Red",
@@ -137,6 +138,102 @@ const DEFAULT_TASKS := [
         "owned": false
     }
 ]
+
+# const DEFAULT_TASKS := [
+#     ## NON LINIEAR default tasks
+#     {
+#         "name": "Red",
+#         "tier": 1,
+#         "speed": 1.0,
+#         "payout": 1,
+#         "payout_increment": 1,
+#         "multiplier": 1.0,
+#         "payout_upgrade_cost": 8.0,
+#         "speed_base_cost": 75.0,
+#         "speed_upgrade_cost": 30.0,
+#         "manager_cost": 250.0,
+#         "owned": false
+#     },
+#     {
+#         "name": "Orange",
+#         "tier": 2,
+#         "speed": 2.5,
+#         "payout": 5,
+#         "payout_increment": 5,
+#         "multiplier": 1.0,
+#         "payout_upgrade_cost": 35.0,
+#         "speed_base_cost": 175.0,
+#         "speed_upgrade_cost": 75.0,
+#         "manager_cost": 900.0,
+#         "owned": false
+#     },
+#     {
+#         "name": "Yellow",
+#         "tier": 3,
+#         "speed": 4.0,
+#         "payout": 12,
+#         "payout_increment": 12,
+#         "multiplier": 1.0,
+#         "payout_upgrade_cost": 95.0,
+#         "speed_base_cost": 325.0,
+#         "speed_upgrade_cost": 160.0,
+#         "manager_cost": 2200.0,
+#         "owned": false
+#     },
+#     {
+#         "name": "Green",
+#         "tier": 4,
+#         "speed": 6.5,
+#         "payout": 22,
+#         "payout_increment": 22,
+#         "multiplier": 1.0,
+#         "payout_upgrade_cost": 210.0,
+#         "speed_base_cost": 600.0,
+#         "speed_upgrade_cost": 360.0,
+#         "manager_cost": 4200.0,
+#         "owned": false
+#     },
+#     {
+#         "name": "Blue",
+#         "tier": 5,
+#         "speed": 10.0,
+#         "payout": 38,
+#         "payout_increment": 38,
+#         "multiplier": 1.0,
+#         "payout_upgrade_cost": 450.0,
+#         "speed_base_cost": 1100.0,
+#         "speed_upgrade_cost": 700.0,
+#         "manager_cost": 7000.0,
+#         "owned": false
+#     },
+#     {
+#         "name": "Gray",
+#         "tier": 6,
+#         "speed": 15.0,
+#         "payout": 65,
+#         "payout_increment": 65,
+#         "multiplier": 1.0,
+#         "payout_upgrade_cost": 900.0,
+#         "speed_base_cost": 2100.0,
+#         "speed_upgrade_cost": 1300.0,
+#         "manager_cost": 12000.0,
+#         "owned": false
+#     },
+#     {
+#         "name": "Violet",
+#         "tier": 7,
+#         "speed": 22.0,
+#         "payout": 110,
+#         "payout_increment": 110,
+#         "multiplier": 1.0,
+#         "payout_upgrade_cost": 1800.0,
+#         "speed_base_cost": 4000.0,
+#         "speed_upgrade_cost": 2400.0,
+#         "manager_cost": 20000.0,
+#         "owned": false
+#     }
+# ]
+
 
 enum ActionType {
     TASK_START,
@@ -285,14 +382,6 @@ func is_eligible_to_save(time) -> bool:
     var lowest_time := 0
 
     for entry in highscores:
-        print(
-            "Existing Entry -> ",
-            entry.get("initials", "---"),
-            " PPS:",
-            entry.get("pps", 0.0),
-            " Time:",
-            entry.get("time_ms", 0)
-        )
         var pps := float(entry.get("pps", 0.0))
 
         if pps < lowest_pps:
@@ -401,18 +490,6 @@ func load_highscores() -> void:
 
 
 func save_highscores_to_disk() -> void:
-    print(
-        "Saving ", highscores.size(), " highscores to disk."
-    )
-    
-    for entry in highscores:
-        print(
-            entry["initials"],
-            " PPS:",
-            entry["pps"]
-        )
-
-
     var file := FileAccess.open(
         HIGHSCORE_FILE,
         FileAccess.WRITE
@@ -449,35 +526,8 @@ func save_highscore(player_initials: String) -> void:
 
     sort_highscores()
 
-    print("=== BEFORE TRIM ===")
-    for i in highscores.size():
-        print(
-            i + 1,
-            ". ",
-            highscores[i]["initials"],
-            " PPS:",
-            highscores[i]["pps"]
-        )
-
     while highscores.size() > 5:
-        var removed = highscores.back()
-        print(
-            "REMOVING: ", removed["initials"],
-            "PPS: ", removed["pps"]
-        )
-
         highscores.pop_back()
-    
-    print("=== AFTER TRIM ===")
-    for i in highscores.size():
-        print(
-            i + 1,
-            ". ",
-            highscores[i]["initials"],
-            " PPS:",
-            highscores[i]["pps"]
-        )
-    print("Final leaderboard size:", highscores.size())
 
     save_highscores_to_disk()
 

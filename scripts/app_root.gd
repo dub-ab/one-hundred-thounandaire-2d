@@ -174,13 +174,12 @@ func _connect_scene_signals(
                     _on_exit_requested
                 )
 
-
         "game_over":
             if scene.has_signal(
-                "continue_requested"
+                "game_over_back_requested"
             ):
-                scene.continue_requested.connect(
-                    _on_continue_requested
+                scene.game_over_back_requested.connect(
+                    _on_game_over_back_requested
                 )
 
             if scene.has_signal(
@@ -213,9 +212,9 @@ func _connect_scene_signals(
         
         "leaderboard":
             # print("the leader board has been hoisted")
-            if scene.has_signal("back_requested"):
-                scene.back_requested.connect(
-                    _on_continue_requested
+            if scene.has_signal("leaderboard_back_requested"):
+                scene.leaderboard_back_requested.connect(
+                    _on_leaderboard_back_requested
                 )
             if scene.has_signal("run_details_requested"):
                 scene.run_details_requested.connect(
@@ -250,10 +249,9 @@ func _on_game_over_reached(
     final_score: float,
     final_time: float
 ) -> void:
-    print("GAME OVER")
-    print(final_score)
-    print(final_time)
-
+    # print("GAME OVER")
+    # print(final_score)
+    # print(final_time)
     GameManager.eligible_to_save = GameManager.is_eligible_to_save(final_time)
 
 
@@ -261,7 +259,6 @@ func _on_game_over_reached(
         switch_scene("save")
     else:
         GameManager.run_view_mode = GameManager.RunViewMode.LIVE
-        print("-->  Sorry.  Not eligible to save.")
         switch_scene("game_over")
 
 
@@ -275,11 +272,15 @@ func _on_highscore_saved() -> void:
 ##
 # Player wants to start another run.
 ##
-func _on_continue_requested() -> void:
+func _on_game_over_back_requested() -> void:
+    GameManager.reset_game()
+
+    switch_scene("leaderboard")
+
+func _on_leaderboard_back_requested() -> void:
     GameManager.reset_game()
 
     switch_scene("splash")
-
 
 ##
 # Player wants to see statistics.

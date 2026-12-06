@@ -3,50 +3,57 @@
 [ext_resource type="Script" uid="uid://efbpouvtmybc" path="res://scripts/components/leaderboard_component.gd" id="1_g516s"]
 
 [node name="LeaderboardComponent" type="PanelContainer" unique_id=847040215]
-custom_minimum_size = Vector2(0, 40)
 offset_right = 21.0
 offset_bottom = 23.0
 script = ExtResource("1_g516s")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1769612780]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2087276907]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1769612780]
 layout_mode = 2
 
-[node name="RankLabel" type="Label" parent="HBoxContainer" unique_id=1405066781]
+[node name="RankLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1405066781]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "#"
 
-[node name="InitialsLabel" type="Label" parent="HBoxContainer" unique_id=1974029942]
+[node name="InitialsLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1974029942]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "INITIALS"
 
-[node name="ScoreLabel" type="Label" parent="HBoxContainer" unique_id=185927513]
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=185927513]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "SCORE"
 
-[node name="PPSLabel" type="Label" parent="HBoxContainer" unique_id=1661223516]
+[node name="PPSLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1661223516]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "PPS"
 
-[node name="TimeLabel" type="Label" parent="HBoxContainer" unique_id=1554094315]
+[node name="TimeLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1554094315]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "TIME"
 
-[node name="DateLabel" type="Label" parent="HBoxContainer" unique_id=1466947153]
+[node name="DateLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1466947153]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "DATE"
 
-[node name="DetailsButton" type="Button" parent="HBoxContainer" unique_id=869143317]
+[node name="DetailsButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=869143317]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
+size_flags_vertical = 4
 mouse_default_cursor_shape = 2
 theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Details"
 
-[connection signal="pressed" from="HBoxContainer/DetailsButton" to="." method="_on_details_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/DetailsButton" to="." method="_on_details_button_pressed"]

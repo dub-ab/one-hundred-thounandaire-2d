@@ -3,12 +3,12 @@ extends PanelContainer
 ## Player wants to review run statistics.
 signal run_details_requested(run_data: Dictionary)
 
-@onready var rank_label = $HBoxContainer/RankLabel
-@onready var initials_label = $HBoxContainer/InitialsLabel
-@onready var score_label = $HBoxContainer/ScoreLabel
-@onready var pps_label = $HBoxContainer/PPSLabel
-@onready var time_label = $HBoxContainer/TimeLabel
-@onready var date_label = $HBoxContainer/DateLabel
+@onready var rank_label = $MarginContainer/HBoxContainer/RankLabel
+@onready var initials_label = $MarginContainer/HBoxContainer/InitialsLabel
+@onready var score_label = $MarginContainer/HBoxContainer/ScoreLabel
+@onready var pps_label = $MarginContainer/HBoxContainer/PPSLabel
+@onready var time_label = $MarginContainer/HBoxContainer/TimeLabel
+@onready var date_label = $MarginContainer/HBoxContainer/DateLabel
 
 
 var run_data: Dictionary
