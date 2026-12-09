@@ -314,7 +314,7 @@ horizontal_alignment = 1
 [node name="ManagersOwned" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=597530606]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-text = "Managers Owned"
+text = "Manager Owned"
 
 [node name="ManagerRed" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=859193834]
 layout_mode = 2

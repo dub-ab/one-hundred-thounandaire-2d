@@ -405,7 +405,7 @@ func save_highscore(player_initials: String) -> void:
         "time_ms": int(final_time * 1000.0),
 
         "wealth_rate": get_final_wealth_rate(),
-        "total_spent": get_total_spent(),
+        "efficiency": ((final_wealth / get_total_spent()) * 100),
 
         "timestamp": Time.get_datetime_string_from_system(),
 
@@ -656,18 +656,18 @@ func get_total_spent() -> float:
 func get_run_summary() -> Dictionary:
     return {
         "initials": "",
+
         "wealth": final_wealth,
         "time_ms": int(final_time * 1000.0),
 
         "wealth_rate": get_final_wealth_rate(),
-        "total_spent": get_total_spent(),
+        "efficiency": ((final_wealth / get_total_spent()) * 100),
+
 
         "timestamp": Time.get_datetime_string_from_system(),
 
         "analytics": analytics,
         "score_history": score_history,
-
-
     }
 
 # ============================================================================

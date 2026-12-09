@@ -41,9 +41,8 @@ func setup(
     wealth_rate_label.text = "$%.2f" % entry["wealth_rate"] + "/sec"
 
     spending_efficiency_label.text = "%.1f%%" % (
-    (GameManager.GOAL_MONEY / max(entry["total_spent"], 1.0)) * 100.0
+        entry["efficiency"]
     )
-
 
     time_label.text = GameManager.format_time(
         entry["time_ms"] / 1000.0

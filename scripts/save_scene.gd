@@ -23,12 +23,7 @@ func _ready() -> void:
         % summary["wealth_rate"]
     )
 
-    var efficiency: float = (
-        GameManager.GOAL_MONEY /
-        max(summary["total_spent"], 1.0)
-    ) * 100
-
-    spending_efficiency_value.text = "%.1f%%" % efficiency
+    spending_efficiency_value.text = "%.1f%%" % summary["efficiency"]
     
     time_value.text = GameManager.format_time(
         summary["time_ms"] / 1000.0

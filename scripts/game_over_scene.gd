@@ -125,7 +125,7 @@ func _ready() -> void:
     )
 
     spending_efficiency_value.text = "%.1f%%" % (
-    (GameManager.GOAL_MONEY / max(run.total_spent, 1.0)) * 100.0
+        run["efficiency"]
     )
     
     time_value.text = GameManager.format_time(
