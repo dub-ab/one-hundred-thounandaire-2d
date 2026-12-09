@@ -67,14 +67,75 @@ signal exit_requested
 # Returns:
 #   Array of analytics event dictionaries.
 ##
-func get_active_analytics() -> Dictionary:
+func get_active_analytics() -> Array:
     if (
         GameManager.run_view_mode
         == GameManager.RunViewMode.HISTORICAL
     ):
-        return GameManager.historic_run
+        return GameManager.historic_run["analytics"]
 
-    return GameManager.live_run
+    return GameManager.analytics
+
+    
+##
+# Builds scatter plot coordinates for a
+# specific analytics action type.
+#
+# Returns:
+# {
+#     "x": PackedFloat64Array,
+#     "y": PackedFloat64Array
+# }
+##
+func get_events_by_action(
+    action_type: int
+) -> Dictionary:
+    var x := PackedFloat64Array()
+    var y := PackedFloat64Array()
+
+    for event: Dictionary in get_active_analytics():
+        if event["action"] != action_type:
+            continue
+
+        x.append(float(event["time"]))
+        y.append(float(event["wealth"]))
+        
+    return {
+        "x": x,
+        "y": y
+    }
+    
+##
+# Extracts analytics events suitable for future
+# graph markers or chart annotations.
+#
+# Included Events:
+#   • Task Purchase
+#   • Speed Purchase
+#   • Manager Purchase
+#
+# Returns:
+#   Array of analytics event dictionaries.
+##
+func get_marker_events() -> Array[Dictionary]:
+    var markers: Array[Dictionary] = []
+
+    for event: Dictionary in get_active_analytics():
+        var action: int = (
+            event["action"]
+        )
+
+        if (
+            action
+            == GameManager.ActionType.TASK_PURCHASE
+            or action
+            == GameManager.ActionType.SPEED_PURCHASE
+            or action
+            == GameManager.ActionType.MANAGER_PURCHASE
+        ):
+            markers.append(event)
+
+    return markers
 
 
 ##
@@ -85,7 +146,7 @@ func get_active_analytics() -> Dictionary:
 #   • Wealth
 #   • Managers
 #   • Speed
-#   • Payout
+#   • Payoutget
 ##
 func build_wealth_dataset() -> TauPlot.Dataset:
     var wealth_x := PackedFloat64Array()
@@ -98,7 +159,7 @@ func build_wealth_dataset() -> TauPlot.Dataset:
         == GameManager.RunViewMode.HISTORICAL
     ):
         history = (
-            GameManager.score_history
+            GameManager.historic_run["score_history"]
         )
     else:
         history = (
@@ -152,70 +213,6 @@ func build_wealth_dataset() -> TauPlot.Dataset:
             payout_events["y"]
         ]
     )
-
-    
-##
-# Builds scatter plot coordinates for a
-# specific analytics action type.
-#
-# Returns:
-# {
-#     "x": PackedFloat64Array,
-#     "y": PackedFloat64Array
-# }
-##
-func get_events_by_action(
-    action_type: int
-) -> Dictionary:
-    var x := PackedFloat64Array()
-    var y := PackedFloat64Array()
-
-    var analytics: Array = get_active_analytics()["analytics"]
-    
-    for event: Dictionary in analytics:
-        if event["action"] != action_type:
-            x.append(float(event["time"]))
-
-            y.append(float(event["wealth"]))
-
-    return {
-        "x": x,
-        "y": y
-    }
-
-    
-##
-# Extracts analytics events suitable for future
-# graph markers or chart annotations.
-#
-# Included Events:
-#   • Task Purchase
-#   • Speed Purchase
-#   • Manager Purchase
-#
-# Returns:
-#   Array of analytics event dictionaries.
-##
-func get_marker_events() -> Array[Dictionary]:
-    var markers: Array[Dictionary] = []
-
-    for event: Dictionary in get_active_analytics():
-        var action: int = (
-            event["action"]
-        )
-
-        if (
-            action
-            == GameManager.ActionType.TASK_PURCHASE
-            or action
-            == GameManager.ActionType.SPEED_PURCHASE
-            or action
-            == GameManager.ActionType.MANAGER_PURCHASE
-        ):
-            markers.append(event)
-
-    return markers
-
 
 # ------------------------------------------------------------------
 # LIFECYCLE
