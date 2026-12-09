@@ -4,7 +4,6 @@ extends PanelContainer
 @onready var btn_up = $VBoxContainer/Up
 @onready var label = $VBoxContainer/Label
 @onready var btn_down = $VBoxContainer/Down
-@onready var repeat_timer: Timer = $RepeatTimer
 
 var alphabet := [
     "A", "B", "C", "D", "E", "F", "G",
@@ -16,7 +15,6 @@ var alphabet := [
 ]
 
 var index := 0
-var repeat_direction: int = 0
 
 func get_character() -> String:
     return label.text
@@ -41,31 +39,3 @@ func _gui_input(event: InputEvent) -> void:
 
             MOUSE_BUTTON_WHEEL_DOWN:
                 _on_down_pressed()
-
-func _on_up_button_down() -> void:
-    repeat_direction = -1
-
-    _on_up_pressed()
-
-    repeat_timer.start()
-
-func _on_up_button_up() -> void:
-    repeat_timer.stop()
-
-func _on_down_button_down() -> void:
-    repeat_direction = 1
-
-    _on_down_pressed()
-
-    repeat_timer.start()
-
-func _on_down_button_up() -> void:
-    repeat_timer.stop()
-
-func _on_repeat_timer_timeout() -> void:
-    match repeat_direction:
-        -1:
-            _on_up_pressed()
-
-        1:
-            _on_down_pressed()

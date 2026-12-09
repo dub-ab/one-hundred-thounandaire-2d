@@ -6,24 +6,24 @@ extends Control
 # Displays a graphical representation of a completed run.
 #
 # Responsibilities:
-#   • Plot score growth versus elapsed time.
+#   • Plot wealth growth versus elapsed time.
 #   • Support both live and historical run viewing.
-#   • Build TauPlot datasets from score history.
+#   • Build TauPlot datasets from wealth history.
 #   • Extract analytics events for future chart markers.
 #   • Provide scene navigation controls.
 #
 # View Modes:
 #   LIVE
-#       Displays analytics and score history from the
+#       Displays analytics and wealth history from the
 #       currently completed run.
 #
 #   HISTORICAL
-#       Displays analytics and score history from a
+#       Displays analytics and wealth history from a
 #       leaderboard entry stored in
 #       GameManager.selected_run.
 #
 # Notes:
-#   • Score history drives the line chart.
+#   • Wealth history drives the line chart.
 #   • Analytics are currently used to identify marker
 #     events (upgrades, managers, etc.).
 #   • Future versions may overlay these events directly
@@ -67,29 +67,29 @@ signal exit_requested
 # Returns:
 #   Array of analytics event dictionaries.
 ##
-func get_active_analytics() -> Array:
+func get_active_analytics() -> Dictionary:
     if (
         GameManager.run_view_mode
         == GameManager.RunViewMode.HISTORICAL
     ):
-        return GameManager.selected_run["analytics"]
+        return GameManager.historic_run
 
-    return GameManager.analytics
+    return GameManager.live_run
 
 
 ##
-# Builds the score curve plus analytics
+# Builds the wealth curve plus analytics
 # scatter series.
 #
 # Series:
-#   • Score
+#   • Wealth
 #   • Managers
 #   • Speed
 #   • Payout
 ##
-func build_score_dataset() -> TauPlot.Dataset:
-    var score_x := PackedFloat64Array()
-    var score_y := PackedFloat64Array()
+func build_wealth_dataset() -> TauPlot.Dataset:
+    var wealth_x := PackedFloat64Array()
+    var wealth_y := PackedFloat64Array()
 
     var history: Array = []
 
@@ -98,7 +98,7 @@ func build_score_dataset() -> TauPlot.Dataset:
         == GameManager.RunViewMode.HISTORICAL
     ):
         history = (
-            GameManager.selected_run["score_history"]
+            GameManager.score_history
         )
     else:
         history = (
@@ -106,12 +106,12 @@ func build_score_dataset() -> TauPlot.Dataset:
         )
 
     for point: Dictionary in history:
-        score_x.append(
+        wealth_x.append(
             float(point["time"])
         )
 
-        score_y.append(
-            float(point["score"])
+        wealth_y.append(
+            float(point["wealth"])
         )
 
     var manager_events := (
@@ -134,19 +134,19 @@ func build_score_dataset() -> TauPlot.Dataset:
 
     return TauPlot.Dataset.make_per_series_x_continuous(
         PackedStringArray([
-            "Score",
+            "Wealth",
             "Managers",
             "Speed",
             "Payout"
         ]),
         [
-            score_x,
+            wealth_x,
             manager_events["x"],
             speed_events["x"],
             payout_events["x"]
         ],
         [
-            score_y,
+            wealth_y,
             manager_events["y"],
             speed_events["y"],
             payout_events["y"]
@@ -170,17 +170,13 @@ func get_events_by_action(
     var x := PackedFloat64Array()
     var y := PackedFloat64Array()
 
-    for event: Dictionary in get_active_analytics():
+    var analytics: Array = get_active_analytics()["analytics"]
+    
+    for event: Dictionary in analytics:
         if event["action"] != action_type:
-            continue
+            x.append(float(event["time"]))
 
-        x.append(
-            float(event["time"])
-        )
-
-        y.append(
-            float(event["score"])
-        )
+            y.append(float(event["wealth"]))
 
     return {
         "x": x,
@@ -224,7 +220,16 @@ func get_marker_events() -> Array[Dictionary]:
 # ------------------------------------------------------------------
 # LIFECYCLE
 # ------------------------------------------------------------------
+func format_time_tick(label: String) -> String:
+    var total_seconds := int(float(label))
+    @warning_ignore("integer_division")
+    var minutes := total_seconds / 60
+    var seconds := total_seconds % 60
 
+    return "%d:%02d" % [
+        minutes,
+        seconds
+    ]
 ##
 # Builds and renders the statistics chart.
 #
@@ -237,7 +242,7 @@ func get_marker_events() -> Array[Dictionary]:
 ##
 func _ready() -> void:
     var dataset: TauPlot.Dataset = (
-        build_score_dataset()
+        build_wealth_dataset()
     )
 
     # --------------------------------------------------------------
@@ -246,11 +251,14 @@ func _ready() -> void:
 
     var x_axis := TauAxisConfig.new()
 
-    x_axis.title = "Time (sec)"
+    x_axis.title = "Time"
     x_axis.type = (
         TauAxisConfig.Type.CONTINUOUS
     )
 
+    x_axis.format_tick_label = (
+        format_time_tick
+    )
     x_axis.include_zero_in_domain = true
 
     # --------------------------------------------------------------
@@ -259,7 +267,8 @@ func _ready() -> void:
 
     var y_axis := TauAxisConfig.new()
 
-    y_axis.title = "Score"
+    y_axis.title = "Wealth"
+    y_axis.include_zero_in_domain = true
 
     # --------------------------------------------------------------
     # Overlays
@@ -296,23 +305,23 @@ func _ready() -> void:
     config.panes = [pane]
 
     # --------------------------------------------------------------
-    # Score Line Binding
+    # Wealth  Line Binding
     # --------------------------------------------------------------
 
-    var score_binding := TauXYSeriesBinding.new()
+    var wealth_binding := TauXYSeriesBinding.new()
 
-    score_binding.series_id = (
+    wealth_binding.series_id = (
         dataset.get_series_id_by_index(0)
     )
 
-    score_binding.pane_index = 0
+    wealth_binding.pane_index = 0
 
-    score_binding.overlay_type = (
+    wealth_binding.overlay_type = (
         TauXYSeriesBinding
         .PaneOverlayType.LINE
     )
 
-    score_binding.y_axis_id = (
+    wealth_binding.y_axis_id = (
         TauPlot.AxisId.LEFT
     )
 
@@ -369,7 +378,7 @@ func _ready() -> void:
     # --------------------------------------------------------------
 
     var bindings: Array[TauXYSeriesBinding] = [
-        score_binding,
+        wealth_binding,
         manager_binding,
         speed_binding,
         payout_binding,
@@ -380,7 +389,7 @@ func _ready() -> void:
     # --------------------------------------------------------------
 
     tau_plot.title = (
-        "Score vs Time"
+        "Wealth vs Time"
     )
 
     tau_plot.plot_xy(

@@ -130,6 +130,7 @@ func buy_manager(task_index: int) -> void:
     GameManager.spend_money(cost)
 
     GameManager.record_action(
+        
         GameManager.ActionType.MANAGER_PURCHASE,
         tier,
         cost,

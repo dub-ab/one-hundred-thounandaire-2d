@@ -6,30 +6,35 @@ extends PanelContainer
     $SaveSceneMargin/VBoxContainer/VBoxContainer/HBoxContainer/LastCharacterSelector
 ]
 
+@onready var wealth_total_value = $SaveSceneMargin/VBoxContainer/GridContainer2/WealthTotalHBoxContainer/WealthTotalValue
+@onready var wealth_rate_value = $SaveSceneMargin/VBoxContainer/GridContainer2/WealthRateHBoxContainer/WealthRateValue
+@onready var spending_efficiency_value = $SaveSceneMargin/VBoxContainer/GridContainer2/SpendingEfficiencyHBoxContainer/SpendingEfficiencyValue
 @onready var time_value = $SaveSceneMargin/VBoxContainer/GridContainer2/TimeHBoxContainer/TimeValue
-@onready var score_value = $SaveSceneMargin/VBoxContainer/GridContainer2/ScoreHBoxContainer/ScoreValue
-@onready var spent_value = $SaveSceneMargin/VBoxContainer/GridContainer2/SpentHBoxContainer/SpentValue
-@onready var efficiency_value = $SaveSceneMargin/VBoxContainer/GridContainer2/EfficiencyHBoxContainer/EfficiencyValue
 
 
 func _ready() -> void:
-    var summary := GameManager.get_run_summary()
+    var summary: Dictionary = GameManager.get_run_summary()
+
+    wealth_total_value.text = "$ " + GameManager.format_money(
+        summary["wealth"]
+    )
+    wealth_rate_value.text = (
+        "$%.2f/sec"
+        % summary["wealth_rate"]
+    )
+
+    var efficiency: float = (
+        GameManager.GOAL_MONEY /
+        max(summary["total_spent"], 1.0)
+    ) * 100
+
+    spending_efficiency_value.text = "%.1f%%" % efficiency
     
     time_value.text = GameManager.format_time(
         summary["time_ms"] / 1000.0
     )
-    score_value.text = GameManager.format_money(
-        summary["score"]
-    )
-    spent_value.text = GameManager.format_money(
-        summary["total_spent"]
-    )
-    efficiency_value.text = (
-        "%.2f points/sec"
-        % summary["pps"]
-    )
-    
 
+    
 func get_player_name() -> String:
     var result := ""
 

@@ -40,9 +40,61 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-columns = 3
+theme_override_constants/h_separation = 48
+columns = 4
 
-[node name="TimeHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=202045554]
+[node name="WealthTotalHBoxContainer" type="VBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=1109844855]
+layout_mode = 2
+
+[node name="WealthTotalLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/WealthTotalHBoxContainer" unique_id=1973136772]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Wealth"
+horizontal_alignment = 1
+
+[node name="WealthTotalValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/WealthTotalHBoxContainer" unique_id=945384048]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "100,000"
+horizontal_alignment = 1
+
+[node name="WealthRateHBoxContainer" type="VBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=815155563]
+layout_mode = 2
+
+[node name="WealthRateLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/WealthRateHBoxContainer" unique_id=1988529398]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Rate"
+horizontal_alignment = 1
+
+[node name="WealthRateValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/WealthRateHBoxContainer" unique_id=1001363095]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "$100.00/sec"
+horizontal_alignment = 1
+
+[node name="SpendingEfficiencyHBoxContainer" type="VBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=269573638]
+layout_mode = 2
+
+[node name="SpendingEfficiencyLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/SpendingEfficiencyHBoxContainer" unique_id=1957441562]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Efficiency"
+horizontal_alignment = 1
+
+[node name="SpendingEfficiencyValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/SpendingEfficiencyHBoxContainer" unique_id=648202273]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "14.3%"
+horizontal_alignment = 1
+
+[node name="TimeHBoxContainer" type="VBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=2124950771]
 layout_mode = 2
 
 [node name="TimeLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=554530872]
@@ -55,63 +107,16 @@ horizontal_alignment = 1
 [node name="TimeValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/TimeHBoxContainer" unique_id=44051396]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 text = "00:00.000"
-
-[node name="Control" type="Control" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=881473613]
-custom_minimum_size = Vector2(25, 0)
-layout_mode = 2
-
-[node name="ScoreHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=1787983567]
-layout_mode = 2
-
-[node name="ScoreLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=1973136772]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
-theme_override_font_sizes/font_size = 20
-text = "Score"
 horizontal_alignment = 1
 
-[node name="ScoreValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=945384048]
+[node name="HSeparator" type="HSeparator" parent="SaveSceneMargin/VBoxContainer" unique_id=1875221564]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
-theme_override_font_sizes/font_size = 20
-text = "100,000"
-
-[node name="SpentHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=1947414488]
-layout_mode = 2
-
-[node name="SpentLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=1957441562]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
-text = "Spent"
-horizontal_alignment = 1
-
-[node name="SpentValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/SpentHBoxContainer" unique_id=648202273]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
-theme_override_font_sizes/font_size = 20
-text = "?????"
-
-[node name="Control2" type="Control" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=595330586]
-layout_mode = 2
-
-[node name="EfficiencyHBoxContainer" type="HBoxContainer" parent="SaveSceneMargin/VBoxContainer/GridContainer2" unique_id=1651071580]
-layout_mode = 2
-
-[node name="EfficiencyLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=1988529398]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
-text = "Efficiency"
-
-[node name="EfficiencyValue" type="Label" parent="SaveSceneMargin/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=1001363095]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
-theme_override_font_sizes/font_size = 20
-text = "100.00 points/sec"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SaveSceneMargin/VBoxContainer" unique_id=576504853]
 layout_mode = 2
+theme_override_constants/separation = 48
 
 [node name="InitialsLabel" type="Label" parent="SaveSceneMargin/VBoxContainer/VBoxContainer" unique_id=1703391360]
 layout_mode = 2

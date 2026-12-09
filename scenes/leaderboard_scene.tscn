@@ -46,7 +46,7 @@ size_flags_horizontal = 4
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
-text = "🏆 TOP 5 PERFORMERS 🏆"
+text = "🏆 TOP PERFORMERS 🏆"
 
 [node name="SubtitleLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1272939115]
 layout_mode = 2
@@ -67,37 +67,74 @@ theme_override_constants/margin_bottom = 8
 
 [node name="GridContainer" type="GridContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer" unique_id=1134521317]
 layout_mode = 2
-columns = 6
+theme_override_constants/h_separation = 10
+columns = 8
 
 [node name="RankHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=821178409]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
-text = "#"
+tooltip_text = "Sorted on fastest 
+completion time."
+mouse_filter = 0
+text = "Rank"
 
 [node name="InitialsHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=589704540]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
+tooltip_text = "Player 
+initials"
+mouse_filter = 0
 text = "Initials"
+horizontal_alignment = 1
 
-[node name="ScoreHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=370482719]
+[node name="WealthTotalHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=370482719]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-text = "Score"
+tooltip_text = "Final wealth 
+recorded."
+mouse_filter = 0
+text = "Wealth"
+horizontal_alignment = 1
 
-[node name="PPSHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=25229357]
+[node name="WealthRateHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=25229357]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-text = "PPS"
+tooltip_text = "Average wealth 
+earned per second."
+mouse_filter = 0
+text = "Rate"
+horizontal_alignment = 1
+
+[node name="SpendingEfficiencyHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=354620262]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+tooltip_text = "Goal wealth ($100,000) 
+divided by total money spent."
+mouse_filter = 0
+text = "Efficiency"
+horizontal_alignment = 1
 
 [node name="TimeHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=666972900]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+tooltip_text = "Time needed to 
+reach $100,000."
+mouse_filter = 0
 text = "Time"
+horizontal_alignment = 1
 
 [node name="DateHeader" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=73415412]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
+tooltip_text = "Date and time 
+the run was 
+completed."
+mouse_filter = 0
 text = "Date"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer/HeaderRow/MarginContainer/GridContainer" unique_id=1452417288]
+layout_mode = 2
 
 [node name="HSeparator2" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=634547217]
 layout_mode = 2

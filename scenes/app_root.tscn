@@ -173,6 +173,45 @@ theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
 text = "Close"
 
+[node name="LoadingOverlay" type="PanelContainer" parent="." unique_id=952083863]
+visible = false
+custom_minimum_size = Vector2(400, 120)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -60.0
+offset_right = 200.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uvmhc")
+
+[node name="ColorRect" type="ColorRect" parent="LoadingOverlay" unique_id=1562501170]
+layout_mode = 2
+color = Color(0, 0, 0, 0.65000004)
+
+[node name="CenterContainer" type="CenterContainer" parent="LoadingOverlay" unique_id=1778638531]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+
+[node name="LoadingPanel" type="Panel" parent="LoadingOverlay/CenterContainer" unique_id=428869350]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uvmhc")
+
+[node name="LoadingLabel" type="Label" parent="LoadingOverlay/CenterContainer/LoadingPanel" unique_id=947283847]
+layout_mode = 0
+offset_left = -120.5
+offset_top = -11.5
+offset_right = 120.5
+offset_bottom = 11.5
+size_flags_horizontal = 4
+text = "Calculating Wealth Trajectory..."
+
 [connection signal="pressed" from="MainVBox/Header/HeaderHBox/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="SettingsPanel/XButton" to="." method="_on_x_button_pressed"]
 [connection signal="pressed" from="SettingsPanel/MarginContainer/SettingsVBox/MusicCheckBox" to="." method="_on_music_check_box_pressed"]

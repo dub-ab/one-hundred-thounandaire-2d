@@ -14,7 +14,7 @@ extends Node
 #
 # {
 #     "time": float,         # elapsed seconds
-#     "score": float,        # score at event time
+#     "wealth": float,        # score at event time
 #     "action": ActionType,
 #     "tier": int,
 #     "cost": float,
@@ -26,11 +26,11 @@ extends Node
 # SIGNALS
 
 signal money_updated(new_amount: float)
-signal game_over_reached(final_score: float, final_time: float)
+signal game_over_reached(final_wealth: float, final_time: float)
 signal highscore_saved
 
 # CONSTANTS
-const HIGHSCORE_FILE := "user://highscores.json"
+const HIGHSCORE_FILE := "user://highscores.json" # C:\Users\antho\AppData\Roaming\Godot\app_userdata\OneHundredThounandaire2D_v3\highscores.json
 
 const GOAL_MONEY: float = 100000.0
 
@@ -54,7 +54,6 @@ const DEFAULT_TASKS := [
         "payout_increment": 1,
         "multiplier": 1.0,
         "payout_upgrade_cost": 10.0,
-        "speed_base_cost": 100.0,
         "speed_upgrade_cost": 50.0,
         "manager_cost": 300.0,
         "owned": false
@@ -67,7 +66,6 @@ const DEFAULT_TASKS := [
         "payout_increment": 4,
         "multiplier": 1.0,
         "payout_upgrade_cost": 40.0,
-        "speed_base_cost": 200.0,
         "speed_upgrade_cost": 80.0,
         "manager_cost": 1200.0,
         "owned": false
@@ -80,7 +78,6 @@ const DEFAULT_TASKS := [
         "payout_increment": 9,
         "multiplier": 1.0,
         "payout_upgrade_cost": 90.0,
-        "speed_base_cost": 300.0,
         "speed_upgrade_cost": 180.0,
         "manager_cost": 2700.0,
         "owned": false
@@ -93,7 +90,6 @@ const DEFAULT_TASKS := [
         "payout_increment": 16,
         "multiplier": 1.0,
         "payout_upgrade_cost": 160.0,
-        "speed_base_cost": 400.0,
         "speed_upgrade_cost": 320.0,
         "manager_cost": 4800.0,
         "owned": false
@@ -106,7 +102,6 @@ const DEFAULT_TASKS := [
         "payout_increment": 25,
         "multiplier": 1.0,
         "payout_upgrade_cost": 250.0,
-        "speed_base_cost": 500.0,
         "speed_upgrade_cost": 500.0,
         "manager_cost": 7500.0,
         "owned": false
@@ -119,7 +114,6 @@ const DEFAULT_TASKS := [
         "payout_increment": 36,
         "multiplier": 1.0,
         "payout_upgrade_cost": 360.0,
-        "speed_base_cost": 600.0,
         "speed_upgrade_cost": 720.0,
         "manager_cost": 10800.0,
         "owned": false
@@ -132,107 +126,11 @@ const DEFAULT_TASKS := [
         "payout_increment": 49,
         "multiplier": 1.0,
         "payout_upgrade_cost": 490.0,
-        "speed_base_cost": 700.0,
         "speed_upgrade_cost": 980.0,
         "manager_cost": 14700.0,
         "owned": false
     }
 ]
-
-# const DEFAULT_TASKS := [
-#     ## NON LINIEAR default tasks
-#     {
-#         "name": "Red",
-#         "tier": 1,
-#         "speed": 1.0,
-#         "payout": 1,
-#         "payout_increment": 1,
-#         "multiplier": 1.0,
-#         "payout_upgrade_cost": 8.0,
-#         "speed_base_cost": 75.0,
-#         "speed_upgrade_cost": 30.0,
-#         "manager_cost": 250.0,
-#         "owned": false
-#     },
-#     {
-#         "name": "Orange",
-#         "tier": 2,
-#         "speed": 2.5,
-#         "payout": 5,
-#         "payout_increment": 5,
-#         "multiplier": 1.0,
-#         "payout_upgrade_cost": 35.0,
-#         "speed_base_cost": 175.0,
-#         "speed_upgrade_cost": 75.0,
-#         "manager_cost": 900.0,
-#         "owned": false
-#     },
-#     {
-#         "name": "Yellow",
-#         "tier": 3,
-#         "speed": 4.0,
-#         "payout": 12,
-#         "payout_increment": 12,
-#         "multiplier": 1.0,
-#         "payout_upgrade_cost": 95.0,
-#         "speed_base_cost": 325.0,
-#         "speed_upgrade_cost": 160.0,
-#         "manager_cost": 2200.0,
-#         "owned": false
-#     },
-#     {
-#         "name": "Green",
-#         "tier": 4,
-#         "speed": 6.5,
-#         "payout": 22,
-#         "payout_increment": 22,
-#         "multiplier": 1.0,
-#         "payout_upgrade_cost": 210.0,
-#         "speed_base_cost": 600.0,
-#         "speed_upgrade_cost": 360.0,
-#         "manager_cost": 4200.0,
-#         "owned": false
-#     },
-#     {
-#         "name": "Blue",
-#         "tier": 5,
-#         "speed": 10.0,
-#         "payout": 38,
-#         "payout_increment": 38,
-#         "multiplier": 1.0,
-#         "payout_upgrade_cost": 450.0,
-#         "speed_base_cost": 1100.0,
-#         "speed_upgrade_cost": 700.0,
-#         "manager_cost": 7000.0,
-#         "owned": false
-#     },
-#     {
-#         "name": "Gray",
-#         "tier": 6,
-#         "speed": 15.0,
-#         "payout": 65,
-#         "payout_increment": 65,
-#         "multiplier": 1.0,
-#         "payout_upgrade_cost": 900.0,
-#         "speed_base_cost": 2100.0,
-#         "speed_upgrade_cost": 1300.0,
-#         "manager_cost": 12000.0,
-#         "owned": false
-#     },
-#     {
-#         "name": "Violet",
-#         "tier": 7,
-#         "speed": 22.0,
-#         "payout": 110,
-#         "payout_increment": 110,
-#         "multiplier": 1.0,
-#         "payout_upgrade_cost": 1800.0,
-#         "speed_base_cost": 4000.0,
-#         "speed_upgrade_cost": 2400.0,
-#         "manager_cost": 20000.0,
-#         "owned": false
-#     }
-# ]
 
 
 enum ActionType {
@@ -258,19 +156,22 @@ var analytics: Array[Dictionary] = []
 ## Continuous score history for TauPlot.
 var score_history: Array[Dictionary] = []
 
-var money: float = 0.0
+
 var is_game_paused: bool = false
 var is_game_over: bool = false
 var eligible_to_save: bool = false
-var final_score: float = 0.0
+var final_wealth: float = 0.0
 var final_time: float = 0.0
 var highscores: Array[Dictionary] = []
-var selected_run: Dictionary = {}
+var live_run: Dictionary = {}
+var historic_run: Dictionary = {}
 var tasks: Array = []
 # Timer state
 var clock_started: bool = false
+# Analytics
 var elapsed_time: float = 0.0
-
+var money: float = 0.0
+var spent: float = 0.0
 
 ##
 # Returns the display name for a tier.
@@ -327,8 +228,9 @@ func earn_money(amount: float) -> void:
 
     money_updated.emit(money)
 
-
+## Deducts money to the player's balance, accumulates amount spent, and notifies listeners.
 func spend_money(amount: float) -> void:
+    spent += amount
     money -= amount
     money_updated.emit(money)
 
@@ -345,28 +247,17 @@ func check_end_game_condition() -> void:
     if money >= GOAL_MONEY and !is_game_over:
         is_game_over = true
 
-        final_score = money
+        final_wealth = money
         final_time = elapsed_time
         
         game_over_reached.emit(
-            final_score,
+            final_wealth,
             final_time
         )
 
 
-# func on_game_over(elapsed_ms: int) -> void:
-#     if is_game_over:
-#         return
-    
-#     is_game_over = true
-
-#     eligible_to_save = is_eligible_to_save(
-#         elapsed_ms
-#     )
-
-
 # HIGHSCORES
-func is_eligible_to_save(time) -> bool:
+func is_eligible_to_save(wealth, time) -> bool:
     if highscores.size() < 5:
         print(
             "ELIGIBLE: leaderboard only has ",
@@ -375,35 +266,35 @@ func is_eligible_to_save(time) -> bool:
         )
         return true
 
-    var current_pps := float(final_score) / (float(time))
-    print("Current PPS:", current_pps)
+    var average_wealth_rate := float(wealth) / (float(time))
+    print("Average Wealth/sec:", average_wealth_rate)
 
-    var lowest_pps := INF
+    var lowest_wealth_rate := INF
     var lowest_time := 0
 
     for entry in highscores:
-        var pps := float(entry.get("pps", 0.0))
+        var wealth_rate := float(entry.get("wealth_rate", 0.0))
 
-        if pps < lowest_pps:
-            lowest_pps = pps
+        if wealth_rate < lowest_wealth_rate:
+            lowest_wealth_rate = wealth_rate
             lowest_time = int(entry.get("time_ms", 999999999))
 
-        elif is_equal_approx(pps, lowest_pps):
+        elif is_equal_approx(wealth_rate, lowest_wealth_rate):
             var time_ms := int(entry.get("time_ms", 999999999))
 
             if time_ms > lowest_time:
                 lowest_time = time_ms
 
     var eligible: bool = (
-        current_pps > lowest_pps
+        average_wealth_rate > lowest_wealth_rate
         or (
-            is_equal_approx(current_pps, lowest_pps)
+            is_equal_approx(average_wealth_rate, lowest_wealth_rate)
             and time < lowest_time
         )
     )
     print(
         "Lowest PPS:",
-        lowest_pps,
+        lowest_wealth_rate,
         " Lowest Time:",
         lowest_time,
         " Eligible:",
@@ -412,18 +303,18 @@ func is_eligible_to_save(time) -> bool:
 
     return eligible
 
-func get_final_pps() -> float:
+func get_final_wealth_rate() -> float:
     if final_time <= 0.0:
         return 0.0
 
-    return final_score / final_time
+    return final_wealth / final_time
 
 
 func sort_highscores() -> void:
     highscores.sort_custom(
         func(a: Dictionary, b: Dictionary) -> bool:
-            if a["pps"] != b["pps"]:
-                return a["pps"] > b["pps"]
+            if a["wealth_rate"] != b["wealth_rate"]:
+                return a["wealth_rate"] > b["wealth_rate"]
 
             return a["time_ms"] < b["time_ms"]
     )
@@ -481,8 +372,8 @@ func load_highscores() -> void:
         if not migrated.has("timestamp"):
             migrated["timestamp"] = ""
 
-        if not migrated.has("pps"):
-            migrated["pps"] = 0.0
+        if not migrated.has("wealth_rate"):
+            migrated["wealth_rate"] = 0.0
 
         highscores.append(migrated)
 
@@ -510,10 +401,10 @@ func save_highscore(player_initials: String) -> void:
     var entry := {
         "initials": player_initials,
 
-        "score": final_score,
+        "wealth": final_wealth,
         "time_ms": int(final_time * 1000.0),
 
-        "pps": get_final_pps(),
+        "wealth_rate": get_final_wealth_rate(),
         "total_spent": get_total_spent(),
 
         "timestamp": Time.get_datetime_string_from_system(),
@@ -554,16 +445,16 @@ func reset_game() -> void:
 
 
 # FORMATTING HELPERS
-##
-# Converts elapsed seconds into:
-#
-# HH:MM:SS.mmm
-#
-# Example:
-#   75.432
-#   -> 00:01:15.432
-##
 func format_time(t: float) -> String:
+    ##
+    # Converts elapsed seconds into:
+    #
+    # HH:MM:SS.mmm
+    #
+    # Example:
+    #   75.432
+    #   -> 00:01:15.432
+    ##
     var seconds: int = int(t) % 60
     var minutes: int = int(t / 60) % 60
 
@@ -577,14 +468,14 @@ func format_time(t: float) -> String:
     ]
 
 
-##
-# Formats a score value using thousand separators.
-#
-# Example:
-#   1234567
-#   -> 1,234,567
-##
 func format_money(amount: float) -> String:
+    ##
+    # Formats a score value using thousand separators.
+    #
+    # Example:
+    #   1234567
+    #   -> 1,234,567
+    ##    
     # Round to 2 decimal places
     var rounded_amount = round(amount * 100) / 100.00
     
@@ -630,15 +521,17 @@ func format_money(amount: float) -> String:
 func record_action(
     action: ActionType,
     tier: int,
-    cost: float = 0.0,
+    cost: float,
+
     metadata: Dictionary = {}
 ) -> void:
     analytics.append({
         "time": elapsed_time,
-        "score": money,
+        "wealth": money,
         "action": action,
         "tier": tier,
         "cost": cost,
+        "spent": spent,
         "metadata": metadata
     })
 
@@ -696,7 +589,7 @@ func tier_to_string(
 func record_score_snapshot() -> void:
     score_history.append({
         "time": elapsed_time,
-        "score": money
+        "wealth": money
     })
 
 
@@ -746,30 +639,11 @@ func get_action_summary() -> Dictionary:
         analytics
     )
 
-##
-# Returns total spending per tier.
-#
-# Index:
-# 0 = Red
-# 1 = Orange
-# ...
-# 6 = Violet
-##
-func get_spending_by_tier() -> Array:
-    var spent := [0, 0, 0, 0, 0, 0, 0]
-
-    for event in analytics:
-        spent[event["tier"] - 1] += event["cost"]
-
-    return spent
-
 
 ##
 # Returns total money spent during the run.
 ##
 func get_total_spent() -> float:
-    var spent: float = 0.0
-
     for event in analytics:
         spent += event["cost"]
 
@@ -782,10 +656,10 @@ func get_total_spent() -> float:
 func get_run_summary() -> Dictionary:
     return {
         "initials": "",
-        "score": final_score,
+        "wealth": final_wealth,
         "time_ms": int(final_time * 1000.0),
 
-        "pps": get_final_pps(),
+        "wealth_rate": get_final_wealth_rate(),
         "total_spent": get_total_spent(),
 
         "timestamp": Time.get_datetime_string_from_system(),
@@ -795,29 +669,6 @@ func get_run_summary() -> Dictionary:
 
 
     }
-
-##
-# Builds X/Y series arrays for TauPlot.
-#
-# X Axis:
-#   Elapsed Time
-#
-# Y Axis:
-#   Player Score
-##
-# func get_tauplot_score_series() -> Dictionary:
-#     var x := PackedFloat64Array()
-#     var y := PackedFloat64Array()
-
-#     for point in score_history:
-#         x.append(point["time"])
-#         y.append(point["score"])
-
-#     return {
-#         "x": x,
-#         "y": y
-#     }
-
 
 # ============================================================================
 # TOOLTIPS
@@ -841,8 +692,7 @@ func get_payout_tooltip(task: Dictionary) -> String:
 
 func get_speed_tooltip(task: Dictionary) -> String:
     var current := float(task["speed"])
-    var next := current * 0.90
-
+    var next := current * 0.9
     return (
         "%s Speed\n" +
         "Cost: %s\n" +
@@ -850,7 +700,6 @@ func get_speed_tooltip(task: Dictionary) -> String:
     ) % [
         task["name"],
         GameManager.format_money(
-            task["speed_base_cost"] +
             task["speed_upgrade_cost"]
         ),
         current,

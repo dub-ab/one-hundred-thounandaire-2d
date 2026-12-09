@@ -24,7 +24,7 @@ extends PanelContainer
 ## Player wants to start another run.
 signal game_over_back_requested
 
-## Player wants to review run statistics.
+## Player wants to review run plot.
 signal graph_requested
 
 ## Player wants to exit the application.
@@ -36,13 +36,14 @@ signal exit_requested
 # ------------------------------------------------------------------
 @onready var game_over_label: Label = $GameOverMarginContainer/VBoxContainer/GameOverLabel
 
+@onready var wealth_total_value: Label = \
+    $GameOverMarginContainer/VBoxContainer/GridContainer2/WealthTotalHBoxContainer/WealthTotalValue
+@onready var wealth_rate_value: Label = \
+    $GameOverMarginContainer/VBoxContainer/GridContainer2/WealthRateHBoxContainer/WealthRateValue
+@onready var spending_efficiency_value = \
+    $GameOverMarginContainer/VBoxContainer/GridContainer2/SpendingEfficiency/SpendingEfficiencyValue
 @onready var time_value: Label = \
     $GameOverMarginContainer/VBoxContainer/GridContainer2/TimeHBoxContainer/TimeValue
-@onready var score_value: Label = \
-    $GameOverMarginContainer/VBoxContainer/GridContainer2/ScoreHBoxContainer/ScoreValue
-
-@onready var efficiency_value: Label = \
-    $GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer/EfficiencyValue
 
 @onready var task_labels := [
     $GameOverMarginContainer/VBoxContainer/GridContainer/TaskRed,
@@ -95,12 +96,11 @@ func _ready() -> void:
     var run: Dictionary
 
     if (
-        GameManager.run_view_mode
-        == GameManager.RunViewMode.HISTORICAL
+        GameManager.run_view_mode == GameManager.RunViewMode.LIVE
     ):
-        run = GameManager.selected_run
-    else:
         run = GameManager.get_run_summary()
+    else:
+        run = GameManager.historic_run
 
     if GameManager.eligible_to_save:
         game_over_label.text = "WINNER"
@@ -115,18 +115,21 @@ func _ready() -> void:
             Color.WHITE
         )
 
-    score_value.text = GameManager.format_money(
-        run["score"]
+    wealth_total_value.text = "$" + GameManager.format_money(
+        run["wealth"]
     )
 
+    wealth_rate_value.text = (
+        "$%.2f/sec"
+        % run["wealth_rate"]
+    )
+
+    spending_efficiency_value.text = "%.1f%%" % (
+    (GameManager.GOAL_MONEY / max(run.total_spent, 1.0)) * 100.0
+    )
+    
     time_value.text = GameManager.format_time(
         run["time_ms"] / 1000.0
-    )
-
-
-    efficiency_value.text = (
-        "%.2f points/sec"
-        % run["pps"]
     )
 
     populate_grid(run)
@@ -183,9 +186,10 @@ func populate_grid(
             speed_counts[i]
         )
 
-        manager_labels[i].text = str(
-            manager_counts[i]
-        )
+        if manager_counts[i] > 0:
+            manager_labels[i].text = "✔"
+        else:
+            manager_labels[i].text = ""
 # ------------------------------------------------------------------
 # Button Handlers
 # ------------------------------------------------------------------
@@ -199,7 +203,7 @@ func _on_game_over_back_button_pressed() -> void:
 
 ##
 # Notify AppRoot that the player wants
-# to view detailed statistics.
+# to view the plot.
 ##
 func _on_graph_button_pressed() -> void:
     graph_requested.emit()

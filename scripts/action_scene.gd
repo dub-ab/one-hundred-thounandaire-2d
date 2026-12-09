@@ -54,9 +54,9 @@ const InsufficientFeedback := preload(
 ]
 
 @onready var augment_rows := [
-    $ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox/TaskPurchaseRow,
-    $ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox/SpeedPurchaseRow,
-    $ActionMarginContainer/HBoxContainer/VBoxContainer/AugmentVBox/ManagerPurchaseRow
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/AugmentVBox/TaskPurchaseRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/AugmentVBox/SpeedPurchaseRow,
+    $ActionMarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/AugmentVBox/ManagerPurchaseRow
 ]
 
 
@@ -96,7 +96,7 @@ func _ready() -> void:
         )
     )
 
-    efficiency_value.text = "0.00 PPS"
+    efficiency_value.text = "$0.00/s"
 
     # Subscribe to task-start events.
     for row in task_rows:
@@ -136,16 +136,16 @@ func _process(
     # Efficiency (Points Per Second)
     # --------------------------------------------------------------
 
-    var pps: float = 0.0
+    var wps: float = 0.0
 
     if GameManager.elapsed_time > 0.0:
-        pps = (
+        wps = (
             GameManager.money /
             GameManager.elapsed_time
         )
 
     efficiency_value.text = (
-        "%.2f PPS" % pps
+        "$%.2f/s" % wps
     )
 
     # --------------------------------------------------------------
@@ -195,6 +195,7 @@ func _on_task_started(
     GameManager.record_action(
         GameManager.ActionType.TASK_START,
         tier,
+        0.0
     )
 
 

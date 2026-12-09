@@ -29,6 +29,8 @@ extends Control
 
 @onready var settings_panel = $SettingsPanel
 @onready var game_pause_label = $SettingsPanel/MarginContainer/SettingsVBox/GamePauseLabel
+@onready var loading_overlay: PanelContainer = $LoadingOverlay
+@onready var loading_label: Label = $LoadingOverlay/CenterContainer/LoadingPanel/LoadingLabel
 
 
 # ------------------------------------------------------------------
@@ -60,6 +62,14 @@ const SCENE_PATHS := {
     "leaderboard": "res://scenes/leaderboard_scene.tscn"
 }
 
+func _show_loading(message: String) -> void:
+    loading_label.text = message
+    loading_overlay.visible = true
+
+
+func _hide_loading() -> void:
+    loading_overlay.hide()
+
 
 # ------------------------------------------------------------------
 # Lifecycle
@@ -76,6 +86,8 @@ func _ready() -> void:
     _initialize_audio_settings()
 
     game_pause_label.visible = false
+
+    _hide_loading()
 
     # Initial scene.
     switch_scene("splash")
@@ -211,7 +223,6 @@ func _connect_scene_signals(
                 )
         
         "leaderboard":
-            # print("the leader board has been hoisted")
             if scene.has_signal("leaderboard_back_requested"):
                 scene.leaderboard_back_requested.connect(
                     _on_leaderboard_back_requested
@@ -219,7 +230,7 @@ func _connect_scene_signals(
             if scene.has_signal("run_details_requested"):
                 scene.run_details_requested.connect(
                     func(run_data: Dictionary):
-                        GameManager.selected_run = run_data
+                        GameManager.historic_run = run_data
                         GameManager.run_view_mode = (
                             GameManager.RunViewMode.HISTORICAL
                         )
@@ -246,15 +257,11 @@ func _connect_scene_signals(
 #   • which screen appears next
 ##
 func _on_game_over_reached(
-    final_score: float,
-    final_time: float
+    final_wealth: float,
+    final_time: float,
 ) -> void:
-    # print("GAME OVER")
-    # print(final_score)
-    # print(final_time)
-    GameManager.eligible_to_save = GameManager.is_eligible_to_save(final_time)
-
-
+    GameManager.eligible_to_save = GameManager.is_eligible_to_save(final_wealth, final_time)
+    
     if GameManager.eligible_to_save:
         switch_scene("save")
     else:
@@ -288,14 +295,23 @@ func _on_leaderboard_back_requested() -> void:
 func _on_stats_requested() -> void:
     switch_scene("statistics")
 
+
 func _on_statistics_back_requested() -> void:
     switch_scene("game_over")
 
 
 func _on_graph_requested() -> void:
-    GameManager.load_highscores()
+    _show_loading(
+        "Calculating Wealth Trajectory..."
+    )
+
+    await get_tree().create_timer(2.5).timeout
+
+
     switch_scene("statistics")
 
+    
+    _hide_loading()
 
 ##
 # Player wants to exit.

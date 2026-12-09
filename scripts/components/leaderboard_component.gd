@@ -5,8 +5,9 @@ signal run_details_requested(run_data: Dictionary)
 
 @onready var rank_label = $MarginContainer/HBoxContainer/RankLabel
 @onready var initials_label = $MarginContainer/HBoxContainer/InitialsLabel
-@onready var score_label = $MarginContainer/HBoxContainer/ScoreLabel
-@onready var pps_label = $MarginContainer/HBoxContainer/PPSLabel
+@onready var wealth_total_label = $MarginContainer/HBoxContainer/WealthTotalLabel
+@onready var wealth_rate_label = $MarginContainer/HBoxContainer/WealthRateLabel
+@onready var spending_efficiency_label = $MarginContainer/HBoxContainer/SpendingEfficiencyLabel
 @onready var time_label = $MarginContainer/HBoxContainer/TimeLabel
 @onready var date_label = $MarginContainer/HBoxContainer/DateLabel
 
@@ -33,11 +34,16 @@ func setup(
 
     initials_label.text = entry["initials"]
 
-    score_label.text = GameManager.format_money(
-        entry["score"]
+    wealth_total_label.text = "$" + GameManager.format_money(
+        entry["wealth"]
     )
 
-    pps_label.text = "%.2f" % entry["pps"]
+    wealth_rate_label.text = "$%.2f" % entry["wealth_rate"] + "/sec"
+
+    spending_efficiency_label.text = "%.1f%%" % (
+    (GameManager.GOAL_MONEY / max(entry["total_spent"], 1.0)) * 100.0
+    )
+
 
     time_label.text = GameManager.format_time(
         entry["time_ms"] / 1000.0

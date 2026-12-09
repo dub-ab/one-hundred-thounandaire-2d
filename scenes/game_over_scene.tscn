@@ -57,7 +57,59 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/h_separation = 48
 theme_override_constants/v_separation = 8
-columns = 3
+columns = 4
+
+[node name="WealthTotalHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1738426915]
+layout_mode = 2
+
+[node name="WealthTotalLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/WealthTotalHBoxContainer" unique_id=430074225]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Wealth"
+horizontal_alignment = 1
+
+[node name="WealthTotalValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/WealthTotalHBoxContainer" unique_id=1542457915]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+text = "100,000"
+horizontal_alignment = 1
+
+[node name="WealthRateHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=334957530]
+layout_mode = 2
+
+[node name="WealthRateLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/WealthRateHBoxContainer" unique_id=501092609]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = " Rate"
+horizontal_alignment = 1
+
+[node name="WealthRateValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/WealthRateHBoxContainer" unique_id=1134055901]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+text = "$100.00/sec"
+horizontal_alignment = 1
+
+[node name="SpendingEfficiency" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1167614547]
+layout_mode = 2
+tooltip_text = "Spending Efficiency
+
+How efficiently did I 
+convert purchase dollars 
+into reaching the goal?"
+
+[node name="SpendingEfficiencyLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/SpendingEfficiency" unique_id=21783006]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
+theme_override_font_sizes/font_size = 20
+text = "Efficiency"
+
+[node name="SpendingEfficiencyValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/SpendingEfficiency" unique_id=1391542338]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
+text = "14.3%"
+horizontal_alignment = 1
 
 [node name="TimeHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1115314395]
 layout_mode = 2
@@ -74,38 +126,6 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
 text = "00:00.000"
-horizontal_alignment = 1
-
-[node name="ScoreHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=1738426915]
-layout_mode = 2
-
-[node name="ScoreLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=430074225]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
-theme_override_font_sizes/font_size = 20
-text = "Score"
-horizontal_alignment = 1
-
-[node name="ScoreValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/ScoreHBoxContainer" unique_id=1542457915]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
-text = "100,000"
-horizontal_alignment = 1
-
-[node name="EfficiencyHBoxContainer" type="VBoxContainer" parent="GameOverMarginContainer/VBoxContainer/GridContainer2" unique_id=334957530]
-layout_mode = 2
-
-[node name="EfficiencyLabel" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=501092609]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.46666667, 0.33333334, 1)
-theme_override_font_sizes/font_size = 20
-text = "Efficiency"
-horizontal_alignment = 1
-
-[node name="EfficiencyValue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer2/EfficiencyHBoxContainer" unique_id=1134055901]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.53333336, 1, 1)
-text = "100.00 points/sec"
 horizontal_alignment = 1
 
 [node name="SpaceControl2" type="Control" parent="GameOverMarginContainer/VBoxContainer" unique_id=1028874189]
@@ -125,42 +145,49 @@ layout_mode = 2
 [node name="Red" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1676649684]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.90588236, 0.34901962, 0.34901962, 1)
 text = "Red"
 horizontal_alignment = 1
 
 [node name="Orange" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1504935656]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.95468724, 0.6651851, 0, 1)
 text = "Orange"
 horizontal_alignment = 1
 
 [node name="Yellow" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=44867613]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.95468724, 0.95468724, 0.3491902, 1)
 text = "Yellow"
 horizontal_alignment = 1
 
 [node name="Green" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=707235612]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3491902, 0.9063318, 0.3491902, 1)
 text = "Green"
 horizontal_alignment = 1
 
 [node name="Blue" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1349247600]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.3491902, 0.3491902, 0.9063318, 1)
 text = "Blue"
 horizontal_alignment = 1
 
 [node name="Gray" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=800787604]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.735357, 0.735357, 0.735357, 1)
 text = "Gray"
 horizontal_alignment = 1
 
 [node name="Violet" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=1791103523]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.85430586, 0.3491902, 0.9063318, 1)
 text = "Violet"
 horizontal_alignment = 1
 
@@ -287,7 +314,7 @@ horizontal_alignment = 1
 [node name="ManagersOwned" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=597530606]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
-text = "Managers"
+text = "Managers Owned"
 
 [node name="ManagerRed" type="Label" parent="GameOverMarginContainer/VBoxContainer/GridContainer" unique_id=859193834]
 layout_mode = 2

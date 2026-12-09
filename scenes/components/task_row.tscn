@@ -11,7 +11,8 @@ border_width_bottom = 5
 border_color = Color(0.58383155, 0, 1.8247963, 1)
 
 [node name="TaskRow" type="HBoxContainer" unique_id=213181592]
-offset_right = 800.0
+custom_minimum_size = Vector2(600, 0)
+offset_right = 79.0
 offset_bottom = 40.0
 script = ExtResource("1_nup4b")
 

@@ -16,41 +16,56 @@ theme_override_constants/margin_bottom = 8
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1769612780]
 layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="RankLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1405066781]
 custom_minimum_size = Vector2(40, 0)
 layout_mode = 2
 text = "#"
+horizontal_alignment = 1
 
 [node name="InitialsLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1974029942]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-text = "INITIALS"
+text = "YAB"
+horizontal_alignment = 1
 
-[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=185927513]
+[node name="WealthTotalLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=185927513]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
-text = "SCORE"
+text = "$100,127"
+horizontal_alignment = 1
 
-[node name="PPSLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1661223516]
+[node name="WealthRateLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1661223516]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-text = "PPS"
+text = "$200/sec"
+horizontal_alignment = 1
+
+[node name="SpendingEfficiencyLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=176903904]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "14.3%"
+horizontal_alignment = 1
 
 [node name="TimeLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1554094315]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "TIME"
+horizontal_alignment = 1
 
 [node name="DateLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1466947153]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "DATE"
+horizontal_alignment = 1
 
 [node name="DetailsButton" type="Button" parent="MarginContainer/HBoxContainer" unique_id=869143317]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 size_flags_vertical = 4
+tooltip_text = "View detailed 
+run statistics."
 mouse_default_cursor_shape = 2
 theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
