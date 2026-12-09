@@ -259,15 +259,9 @@ func check_end_game_condition() -> void:
 # HIGHSCORES
 func is_eligible_to_save(wealth, time) -> bool:
     if highscores.size() < 5:
-        print(
-            "ELIGIBLE: leaderboard only has ",
-            highscores.size(),
-            " entries."
-        )
         return true
 
     var average_wealth_rate := float(wealth) / (float(time))
-    print("Average Wealth/sec:", average_wealth_rate)
 
     var lowest_wealth_rate := INF
     var lowest_time := 0
@@ -291,14 +285,6 @@ func is_eligible_to_save(wealth, time) -> bool:
             is_equal_approx(average_wealth_rate, lowest_wealth_rate)
             and time < lowest_time
         )
-    )
-    print(
-        "Lowest PPS:",
-        lowest_wealth_rate,
-        " Lowest Time:",
-        lowest_time,
-        " Eligible:",
-        eligible
     )
 
     return eligible

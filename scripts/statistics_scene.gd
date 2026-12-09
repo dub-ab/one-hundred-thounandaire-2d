@@ -146,7 +146,7 @@ func get_marker_events() -> Array[Dictionary]:
 #   • Wealth
 #   • Managers
 #   • Speed
-#   • Payoutget
+#   • Payout
 ##
 func build_wealth_dataset() -> TauPlot.Dataset:
     var wealth_x := PackedFloat64Array()
