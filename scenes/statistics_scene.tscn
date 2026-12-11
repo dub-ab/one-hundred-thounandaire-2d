@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1u7yba4e43ip" path="res://scripts/statistics_scene.gd" id="1_24pys"]
 [ext_resource type="Script" uid="uid://dnhvsf2wip771" path="res://addons/tau-plot/plot/plot.gd" id="1_qea27"]
+[ext_resource type="Theme" uid="uid://da0bats5s0030" path="res://globals/button_theme.tres" id="3_gfxmp"]
 
 [node name="StatisticsScene" type="PanelContainer" unique_id=583374412]
 custom_minimum_size = Vector2(0, 500)
@@ -52,8 +53,7 @@ size_flags_horizontal = 3
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=281520668]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("3_gfxmp")
 text = "Back"
 
 [node name="CenterSpace" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=762322995]
@@ -63,8 +63,7 @@ size_flags_horizontal = 3
 [node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2007904632]
 custom_minimum_size = Vector2(120, 45)
 layout_mode = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("3_gfxmp")
 text = "Exit"
 
 [node name="RightSpace" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=376216046]

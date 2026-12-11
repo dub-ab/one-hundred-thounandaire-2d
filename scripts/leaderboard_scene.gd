@@ -18,7 +18,6 @@ signal run_details_requested(run_data: Dictionary)
 
 func refresh_leaderboard() -> void:
     if GameManager.highscores.is_empty():
-        print("No scores yet")
         empty_label.show()
 
         for row in rows:
@@ -97,5 +96,3 @@ func _on_delete_button_pressed() -> void:
 
     reset_confirmation.visible = false
     reset_confirmation.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-    print("high scores cleared")

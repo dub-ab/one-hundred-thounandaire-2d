@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cas8x83n10qsy" path="res://scripts/leaderboard_scene.gd" id="1_alhrk"]
 [ext_resource type="PackedScene" uid="uid://x8kffu5cvb63" path="res://scenes/components/leaderboard_component.tscn" id="1_indre"]
+[ext_resource type="Theme" uid="uid://da0bats5s0030" path="res://globals/button_theme.tres" id="3_y33oc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alhrk"]
 bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
@@ -10,6 +11,102 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.3019608, 0.3019608, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njd70_Reset_normal"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.24, 0.18, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.3, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyStyleBoxFlat_0s3k4_Reset_pressed"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.15, 0.1, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.4, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y33oc_Reset_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.32, 0.22, 0.22, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vkw51_Delete_normal"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.55, 0.12, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.25, 0.25, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gvil4_Delete_pressed"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.35, 0.05, 0.05, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.15, 0.15, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="SStyleBoxFlat_nm87o_Delete_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.75, 0.15, 0.15, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.6, 0.6, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -48,7 +145,11 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 24
 text = "🏆 TOP PERFORMERS 🏆"
 
-[node name="SubtitleLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1272939115]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=803604158]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="SubtitleLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=1272939115]
 layout_mode = 2
 text = "Fastest route to $100,000"
 
@@ -175,8 +276,7 @@ size_flags_horizontal = 4
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("3_y33oc")
 text = "Back"
 
 [node name="Control" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1638665631]
@@ -194,11 +294,13 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 tooltip_text = "Reset All Scores"
-theme_override_colors/font_color = Color(1, 0.5019608, 0.5019608, 1)
+theme_override_colors/font_color = Color(1, 0.75, 0.75, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_njd70_Reset_normal")
+theme_override_styles/pressed = SubResource("StyStyleBoxFlat_0s3k4_Reset_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y33oc_Reset_hover")
 text = "RESET ALL SCORES"
 
 [node name="ResetConfirmationPopup" type="Control" parent="MarginContainer" unique_id=1361176146]
-visible = false
 layout_mode = 2
 mouse_filter = 2
 
@@ -255,8 +357,7 @@ size_flags_horizontal = 4
 
 [node name="CancelButton" type="Button" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=210485376]
 layout_mode = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("3_y33oc")
 text = "Cancel	"
 
 [node name="SpacerControl" type="Control" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=834864799]
@@ -265,9 +366,12 @@ layout_mode = 2
 
 [node name="DeleteButton" type="Button" parent="MarginContainer/ResetConfirmationPopup/ColorRect/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2049200705]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme_override_colors/font_color = Color(1, 0.92, 0.92, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.85, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vkw51_Delete_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gvil4_Delete_pressed")
+theme_override_styles/hover = SubResource("SStyleBoxFlat_nm87o_Delete_hover")
 text = "Delete All Scores"
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/LeaderboardBackButton" to="." method="_on_leaderboard_back_button_pressed"]

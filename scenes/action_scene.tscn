@@ -8,6 +8,22 @@
 [ext_resource type="PackedScene" uid="uid://nheclfq48xye" path="res://scenes/components/manager_purchase_row.tscn" id="4_qgfmg"]
 [ext_resource type="PackedScene" uid="uid://d0x8twpf75gbo" path="res://scenes/components/goal_progress.tscn" id="7_pk5i1"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jx5du"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3019608, 0.3019608, 0.4, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h45xw"]
 bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
 border_width_left = 1
@@ -24,6 +40,7 @@ script/source = "extends VBoxContainer
 "
 
 [node name="ActionScene" type="PanelContainer" unique_id=1347565267]
+custom_maximum_size = Vector2(1280, 656)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -36,6 +53,7 @@ offset_bottom = 322.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_pk5i1")
+theme_override_styles/panel = SubResource("StyleBoxFlat_jx5du")
 script = ExtResource("1_qgfmg")
 
 [node name="ActionMarginContainer" type="MarginContainer" parent="." unique_id=1196180771]
@@ -152,7 +170,16 @@ horizontal_alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer" unique_id=2123715197]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 18
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="MarginContainer" type="MarginContainer" parent="ActionMarginContainer/HBoxContainer/VBoxContainer" unique_id=1364346781]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="Label" type="Label" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=353762741]
+layout_mode = 2
+text = "Tasks"
 
 [node name="TasksVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/VBoxContainer" unique_id=789185200]
 layout_mode = 2
@@ -185,12 +212,11 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Control" type="Control" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1250437909]
-custom_minimum_size = Vector2(32.5, 0)
+custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
 
 [node name="AugmentVBox" type="VBoxContainer" parent="ActionMarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=125112340]
 layout_mode = 2
-theme_override_constants/separation = 18
 alignment = 1
 script = SubResource("GDScript_6crn8")
 

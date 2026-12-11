@@ -26,42 +26,42 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
 [node name="RedButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=541569464]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123
 "
 
 [node name="OrangeButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=417241872]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123
 "
 
 [node name="YellowButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=1102710326]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123
 "
 
 [node name="GreenButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=1486103052]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123
 "
 
 [node name="BlueButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=643279270]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123
 "
 
 [node name="GrayButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=2045526838]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123
 "
 
 [node name="VioletButton" type="Button" parent="PanelContainer/MarginContainer/TaskPurchaseHBox" unique_id=1274460468]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"

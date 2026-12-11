@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bv7vqgh74x6ep"]
 
 [ext_resource type="Script" uid="uid://yfyt6ruediqs" path="res://scripts/splash_scene.gd" id="1_bha0d"]
+[ext_resource type="Theme" uid="uid://da0bats5s0030" path="res://globals/button_theme.tres" id="2_fa3f3"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_splash_bg"]
 bg_color = Color(0.18, 0.18, 0.22, 1)
@@ -15,16 +16,15 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
 [node name="SplashScene" type="PanelContainer" unique_id=353524318]
-custom_minimum_size = Vector2(1000, 550)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -200.0
-offset_right = 250.0
-offset_bottom = 150.0
+offset_left = -500.0
+offset_top = -300.0
+offset_right = 500.0
+offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_splash_bg")
@@ -79,23 +79,20 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(160, 45)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_fa3f3")
 text = "Play Now"
 
 [node name="LeaderboardButton" type="Button" parent="SplashSceneMargin/VBoxContainer/HBoxContainer" unique_id=1349436855]
 custom_minimum_size = Vector2(160, 45)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_fa3f3")
 text = "Leaderboard"
 
 [node name="ExitButton" type="Button" parent="SplashSceneMargin/VBoxContainer/HBoxContainer" unique_id=1563982932]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_fa3f3")
 text = "Exit"
 
 [node name="RightSpacer" type="Control" parent="SplashSceneMargin/VBoxContainer/HBoxContainer" unique_id=123456789]

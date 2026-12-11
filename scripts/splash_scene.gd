@@ -16,5 +16,4 @@ func _on_leaderboard_button_pressed() -> void:
 
 
 func _on_exit_button_pressed() -> void:
-    print("Please exit from splash")
     exit_requested.emit()

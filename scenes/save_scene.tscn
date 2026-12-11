@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bo0jtplow36g4" path="res://scripts/save_scene.gd" id="1_7ohdu"]
 [ext_resource type="PackedScene" uid="uid://uy6w368co1mq" path="res://scenes/components/character_selector.tscn" id="2_xwv45"]
+[ext_resource type="Theme" uid="uid://da0bats5s0030" path="res://globals/button_theme.tres" id="3_xwv45"]
 
 [node name="SaveScene" type="PanelContainer" unique_id=699860766]
 custom_minimum_size = Vector2(1000, 550)
@@ -150,6 +151,7 @@ size_flags_horizontal = 3
 custom_minimum_size = Vector2(160, 45)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+theme = ExtResource("3_xwv45")
 text = "Save"
 
 [node name="RightSpacer" type="Control" parent="SaveSceneMargin/VBoxContainer/HBoxContainer2" unique_id=1617863246]
