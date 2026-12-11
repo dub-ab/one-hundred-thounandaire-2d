@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://csmqldlrabup2"]
 
 [ext_resource type="Script" uid="uid://ck8u3q837lneg" path="res://scripts/game_over_scene.gd" id="1_64dwf"]
+[ext_resource type="Theme" uid="uid://da0bats5s0030" path="res://globals/button_theme.tres" id="2_ny7m6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64dwf"]
 bg_color = Color(0.18039216, 0.18039216, 0.21960784, 1)
@@ -360,29 +361,34 @@ layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/separation = 20
 
+[node name="LeftSpacer" type="Control" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=2096544640]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="GameOverBackButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1802991918]
 custom_minimum_size = Vector2(0, 45)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_ny7m6")
 text = "Back
 "
 
 [node name="GraphButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1111200749]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_ny7m6")
 text = "Graph"
 
 [node name="ExitButton" type="Button" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=2119695739]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_ny7m6")
 text = "Exit
 "
+
+[node name="RightSpacer" type="Control" parent="GameOverMarginContainer/VBoxContainer/ButtonRowContainer" unique_id=1845030650]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/GameOverBackButton" to="." method="_on_game_over_back_button_pressed"]
 [connection signal="pressed" from="GameOverMarginContainer/VBoxContainer/ButtonRowContainer/GraphButton" to="." method="_on_graph_button_pressed"]

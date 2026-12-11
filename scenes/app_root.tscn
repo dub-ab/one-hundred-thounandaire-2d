@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://di8eavhmj7b73"]
 
 [ext_resource type="Script" uid="uid://dd46g3ag211dm" path="res://scripts/app_root.gd" id="1_kc6pp"]
+[ext_resource type="Theme" uid="uid://da0bats5s0030" path="res://globals/button_theme.tres" id="2_kc6pp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvmhc"]
 bg_color = Color(0.18, 0.18, 0.22, 1)
@@ -57,8 +58,7 @@ size_flags_horizontal = 3
 [node name="SettingsButton" type="Button" parent="MainVBox/Header/HeaderHBox" unique_id=1952885156]
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_kc6pp")
 text = "⚙"
 
 [node name="SceneHost" type="PanelContainer" parent="MainVBox" unique_id=1560503325]
@@ -80,13 +80,16 @@ text = "No Scene Loaded"
 
 [node name="SettingsPanel" type="PanelContainer" parent="." unique_id=703407730]
 visible = false
-custom_minimum_size = Vector2(1000, 640)
+custom_minimum_size = Vector2(1280, 656)
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -261.0
+offset_left = -640.0
+offset_top = -640.0
+offset_right = 640.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_uvmhc")
@@ -96,8 +99,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_kc6pp")
 text = "X"
 
 [node name="MarginContainer" type="MarginContainer" parent="SettingsPanel" unique_id=116330103]
@@ -169,8 +171,7 @@ custom_minimum_size = Vector2(160, 45)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_kc6pp")
 text = "Close"
 
 [node name="LoadingOverlay" type="PanelContainer" parent="." unique_id=952083863]

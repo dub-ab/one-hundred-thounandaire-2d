@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://5y1erll3yueu" path="res://scripts/components/manager_purchase_row.gd" id="1_im6wr"]
 
 [node name="ManagerPurchaseRow" type="VBoxContainer" unique_id=1768312855]
+offset_right = 720.0
+offset_bottom = 79.0
 script = ExtResource("1_im6wr")
 
 [node name="ManagerPurchaseLabel" type="Label" parent="." unique_id=430999175]
@@ -26,36 +28,36 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
 [node name="RedButton" type="Button" parent="PanelContainer/MarginContainer/ManagerPurchaseHBox" unique_id=1231291955]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="OrangeButton" type="Button" parent="PanelContainer/MarginContainer/ManagerPurchaseHBox" unique_id=1922803491]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="YellowButton" type="Button" parent="PanelContainer/MarginContainer/ManagerPurchaseHBox" unique_id=2118834391]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="GreenButton" type="Button" parent="PanelContainer/MarginContainer/ManagerPurchaseHBox" unique_id=780561458]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="BlueButton" type="Button" parent="PanelContainer/MarginContainer/ManagerPurchaseHBox" unique_id=1306876021]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="GrayButton" type="Button" parent="PanelContainer/MarginContainer/ManagerPurchaseHBox" unique_id=1073575532]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="VioletButton" type="Button" parent="PanelContainer/MarginContainer/ManagerPurchaseHBox" unique_id=1746308715]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"

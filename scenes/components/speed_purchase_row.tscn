@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bsfo1hyseffuv" path="res://scripts/components/speed_purchase_row.gd" id="1_bufa1"]
 
 [node name="SpeedPurchaseRow" type="VBoxContainer" unique_id=53753941]
-
 script = ExtResource("1_bufa1")
 
 [node name="SpeedPurchaseLabel" type="Label" parent="." unique_id=1786442119]
@@ -27,36 +26,36 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 24
 
 [node name="RedButton" type="Button" parent="PanelContainer/MarginContainer/SpeedPurchaseHBox" unique_id=286675558]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="OrangeButton" type="Button" parent="PanelContainer/MarginContainer/SpeedPurchaseHBox" unique_id=1336837633]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="YellowButton" type="Button" parent="PanelContainer/MarginContainer/SpeedPurchaseHBox" unique_id=554229673]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="GreenButton" type="Button" parent="PanelContainer/MarginContainer/SpeedPurchaseHBox" unique_id=1859020687]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="BlueButton" type="Button" parent="PanelContainer/MarginContainer/SpeedPurchaseHBox" unique_id=1715961591]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="GrayButton" type="Button" parent="PanelContainer/MarginContainer/SpeedPurchaseHBox" unique_id=1532890676]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"
 
 [node name="VioletButton" type="Button" parent="PanelContainer/MarginContainer/SpeedPurchaseHBox" unique_id=755593504]
-custom_minimum_size = Vector2(120, 40)
+custom_minimum_size = Vector2(80, 36)
 layout_mode = 2
 text = "123"

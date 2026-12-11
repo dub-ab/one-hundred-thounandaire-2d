@@ -42,6 +42,4 @@ func get_player_name() -> String:
 func _on_save_button_pressed() -> void:
     var player_name = get_player_name()
     
-    print(player_name)
-    
     GameManager.save_highscore(player_name)

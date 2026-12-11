@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://x8kffu5cvb63"]
 
 [ext_resource type="Script" uid="uid://efbpouvtmybc" path="res://scripts/components/leaderboard_component.gd" id="1_g516s"]
+[ext_resource type="Theme" uid="uid://da0bats5s0030" path="res://globals/button_theme.tres" id="2_x3wd3"]
 
 [node name="LeaderboardComponent" type="PanelContainer" unique_id=847040215]
 offset_right = 21.0
@@ -67,8 +68,7 @@ size_flags_vertical = 4
 tooltip_text = "View detailed 
 run statistics."
 mouse_default_cursor_shape = 2
-theme_override_colors/font_pressed_color = Color(1, 0.79607844, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 0.90588236, 0.4862745, 1)
+theme = ExtResource("2_x3wd3")
 text = "Details"
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/DetailsButton" to="." method="_on_details_button_pressed"]
